@@ -111,19 +111,29 @@ Three.js was deliberately **not** used: the cloud is SVG and the globe is a ~200
 
 ## Screenshots
 
-> Captured with Playwright from the **local production build** served by `server.mjs` on plain HTTP (localhost). That is why the lock is amber and the deployment card says "Local build" / "Not available": the site reports the truth about where it is running. Screenshots of the live Azure site belong in [`evidence/`](evidence/) once it is deployed.
+### Live Azure deployment
+
+Captured with Playwright (Chromium) from the **live site** on 29 Nov 2026, the version deployed by workflow run #5. All files are in [`evidence/screenshots/`](evidence/screenshots/).
 
 | Hero | Code |
 |---|---|
-| ![Hero](evidence/screenshots/local-desktop-01-hero.jpg) | ![Code](evidence/screenshots/local-desktop-02-code.jpg) |
+| ![Hero](evidence/screenshots/azure-desktop-01-hero.jpg) | ![Code](evidence/screenshots/azure-desktop-02-code.jpg) |
 | **Pipeline** | **Edge** |
-| ![Pipeline](evidence/screenshots/local-desktop-03-pipeline.jpg) | ![Edge](evidence/screenshots/local-desktop-04-edge.jpg) |
-| **HTTPS** | **Azure deployment** |
-| ![Security](evidence/screenshots/local-desktop-05-security.jpg) | ![Deployment](evidence/screenshots/local-desktop-06-deploy.jpg) |
+| ![Pipeline](evidence/screenshots/azure-desktop-03-pipeline.jpg) | ![Edge](evidence/screenshots/azure-desktop-04-edge.jpg) |
+| **HTTPS section** | **Live security check (real headers)** |
+| ![Security](evidence/screenshots/azure-desktop-05-security.jpg) | ![Live security check](evidence/screenshots/azure-desktop-06-live-security-check.jpg) |
+| **Deployment live (real commit + run)** | **Performance panel** |
+| ![Deployment status](evidence/screenshots/azure-desktop-07-deployment-status.jpg) | ![Performance](evidence/screenshots/azure-desktop-08-performance.jpg) |
 
-| Performance panel | Mobile hero | Mobile pipeline |
+| Mobile hero | Mobile menu | Mobile deployment |
 |---|---|---|
-| ![Performance](evidence/screenshots/local-desktop-07-performance.jpg) | ![Mobile hero](evidence/screenshots/local-mobile-01-hero.jpg) | ![Mobile pipeline](evidence/screenshots/local-mobile-02-pipeline.jpg) |
+| ![Mobile hero](evidence/screenshots/azure-mobile-01-hero.jpg) | ![Mobile menu](evidence/screenshots/azure-mobile-02-menu.jpg) | ![Mobile deploy](evidence/screenshots/azure-mobile-03-deploy.jpg) |
+
+> These screenshots were taken from a cloud development container whose traffic passes through a TLS-inspecting network proxy. As a result, the in-page "HTTP version" reads HTTP/1.1, and the timing metrics in the performance screenshot (e.g. LCP 5.46 s, TTFB 1.14 s) reflect that container's network path to Central India, not a typical visitor. The real certificate and TLS version were verified directly from the GitHub Actions runner (see [Deployment status](#deployment-status)).
+
+### Local build
+
+`local-*.jpg` files show the same site served locally over plain HTTP: amber lock, "Local build" and "Not available", as expected.
 
 ## Architecture
 
@@ -318,16 +328,24 @@ Automated Playwright and `curl` tests against the local production build:
 
 ### Live verification (performed by the workflow against the real site)
 
-From [workflow run #4](https://github.com/ABHISHEKTPETKAR08/SingleWeb/actions/runs/46282573660), commit `1d84b0d`, 29 Nov 2026:
+From [workflow run #4](https://github.com/ABHISHEKTPETKAR08/SingleWeb/actions/runs/46282573660), 29 Nov 2026:
 
 | Check | Result |
 |---|---|
-| Live `build-info.json` reports the deployed commit | ✅ `1d84b0dc…` (matched about 30 s after deploy; the first attempts hit the F1 cold start) |
+| Live `build-info.json` reports the deployed commit | ✅ matched the run's commit about 30 s after deploy (the first attempts hit the F1 cold start) |
 | `GET https://…/` | ✅ 200 |
 | `GET http://…/` | ✅ `301 Moved Permanently` → `Location: https://…/` |
 | TLS certificate | ✅ `CN=*.azurewebsites.net`, issuer `Microsoft TLS G2 RSA CA OCSP 16`, valid 15 Nov 2026 → 1 Jun 2027, **TLS 1.3**, `Verify return code: 0 (ok)` |
 | Security headers | ✅ Strict-Transport-Security, Content-Security-Policy, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy |
 | SPA fallback `GET /some/deep/link` | ✅ 200 |
+
+### Browser test of the live site (Playwright)
+
+All six sections render · no console errors, failed requests or broken images · no horizontal overflow at desktop or iPhone 13 size · deployment card shows **"Deployment live"** with the commit and GitHub Actions run #5 · lock shows "loaded over HTTPS" · in-page header check finds all 6 security headers · a deep link (`/pipeline/deep/link`) loads and survives a refresh · mobile menu opens, navigates and closes · CLS 0.027 and INP 56 ms (good).
+
+### Automatic deployment test
+
+A README update was pushed to `main` with no manual trigger. Workflow [run #5](https://github.com/ABHISHEKTPETKAR08/SingleWeb/actions/runs/46282745219) started from the `push` event, succeeded, and the live `build-info.json` then reported that same commit. The next push (run #6) did the same. ✅
 
 Every push to `main` re-runs these checks, so each run's log in the **Actions** tab is fresh evidence.
 
