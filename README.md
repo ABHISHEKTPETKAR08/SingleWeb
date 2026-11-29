@@ -8,7 +8,7 @@ It is also the real thing it describes. The site is built by **GitHub Actions** 
 
 | | |
 |---|---|
-| **Live Azure URL** | _Pending: added after the Azure Web App is created (see [Deployment status](#deployment-status))_ |
+| **Live Azure URL** | **https://edgleflow-app-eucegdhuc5ajgpea.centralindia-01.azurewebsites.net** |
 | **GitHub repository** | https://github.com/ABHISHEKTPETKAR08/SingleWeb |
 | **Workflow** | [`.github/workflows/azure-app-service.yml`](.github/workflows/azure-app-service.yml) |
 | **Hosting** | Azure App Service, **Free (F1)** plan, Linux, Node.js 22, Central India: no database, no paid services |
@@ -306,7 +306,30 @@ Automated Playwright and `curl` tests against the local production build:
 
 ## Deployment status
 
-The application, server, CI/CD workflow and documentation are complete and committed. Creating the Azure Web App and adding the publish-profile secret need the Azure account owner's login. The live URL and live verification results will be added here once the [deployment procedure](#deployment-procedure) is done.
+**Live:** https://edgleflow-app-eucegdhuc5ajgpea.centralindia-01.azurewebsites.net
+
+| Item | Value |
+|---|---|
+| Azure subscription | Azure for Students |
+| Resource | Web App `edgleflow-app` (Linux, Node 22 LTS) |
+| App Service plan | `ASP-edgeflowapp-bd3a`, **Free (F1)** |
+| Region | Central India |
+| Deployment | GitHub Actions → `azure/webapps-deploy@v3` (publish profile in the `AZURE_WEBAPP_PUBLISH_PROFILE` secret) |
+
+### Live verification (performed by the workflow against the real site)
+
+From [workflow run #4](https://github.com/ABHISHEKTPETKAR08/SingleWeb/actions/runs/46282573660), commit `1d84b0d`, 29 Nov 2026:
+
+| Check | Result |
+|---|---|
+| Live `build-info.json` reports the deployed commit | ✅ `1d84b0dc…` (matched about 30 s after deploy; the first attempts hit the F1 cold start) |
+| `GET https://…/` | ✅ 200 |
+| `GET http://…/` | ✅ `301 Moved Permanently` → `Location: https://…/` |
+| TLS certificate | ✅ `CN=*.azurewebsites.net`, issuer `Microsoft TLS G2 RSA CA OCSP 16`, valid 15 Nov 2026 → 1 Jun 2027, **TLS 1.3**, `Verify return code: 0 (ok)` |
+| Security headers | ✅ Strict-Transport-Security, Content-Security-Policy, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy |
+| SPA fallback `GET /some/deep/link` | ✅ 200 |
+
+Every push to `main` re-runs these checks, so each run's log in the **Actions** tab is fresh evidence.
 
 ## Honesty rules used in this project
 
