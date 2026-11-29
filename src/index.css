@@ -1217,6 +1217,7 @@ code {
 /* ---------- 03 Pipeline ---------- */
 
 .pipeline-section {
+  background: radial-gradient(ellipse 55% 60% at 50% 55%, rgba(59, 130, 246, 0.13), transparent 70%);
   min-height: 100vh;
   min-height: 100svh;
   display: flex;
@@ -1260,10 +1261,16 @@ code {
   box-shadow: 0 0 14px rgba(34, 211, 238, 0.6);
 }
 
+.pipeline-packet-track {
+  position: absolute;
+  inset: 0;
+  transform: translateX(calc(var(--progress) * 100%));
+}
+
 .pipeline-packet {
   position: absolute;
   top: 50%;
-  left: calc(var(--progress) * 100%);
+  left: 0;
   width: 14px;
   height: 14px;
   margin: -7px 0 0 -7px;
@@ -2521,9 +2528,13 @@ code {
     transform: scaleY(var(--progress));
   }
 
+  .pipeline-packet-track {
+    transform: translateY(calc(var(--progress) * 100%));
+  }
+
   .pipeline-packet {
     left: 50%;
-    top: calc(var(--progress) * 100%);
+    top: 0;
   }
 
   .pipeline-node {

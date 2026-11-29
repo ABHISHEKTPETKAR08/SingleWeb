@@ -15,7 +15,7 @@ export default function Footer() {
           <p>One Commit. A World of Possibilities.</p>
         </div>
         <p className="footer-note">
-          Built with React, Vite and GSAP. Hosted on {hosting.service} ({hosting.plan} plan), deployed by GitHub Actions.
+          Built with React, Vite and GSAP. Hosted on {hosting.service} ({hosting.plan}, {hosting.region}), deployed by GitHub Actions.
           Pipeline and globe visuals are educational illustrations; live values on this page are measured in your browser.
         </p>
         <div className="footer-links">

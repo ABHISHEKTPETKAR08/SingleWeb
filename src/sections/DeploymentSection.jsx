@@ -19,8 +19,8 @@ import { formatBytes, formatMs, protocolLabel, NOT_AVAILABLE } from '../utils/pe
 const architecture = [
   { icon: Github, title: 'GitHub', sub: 'main branch' },
   { icon: Workflow, title: 'GitHub Actions', sub: 'npm ci · vite build' },
-  { icon: Cloud, title: 'Azure Static Web Apps', sub: 'Free plan' },
-  { icon: Globe2, title: 'Global distribution', sub: 'static content' },
+  { icon: Cloud, title: 'Azure App Service', sub: 'Free F1 · Linux' },
+  { icon: Globe2, title: 'Central India', sub: 'Node.js server' },
   { icon: Users, title: 'Users', sub: 'over HTTPS' },
 ];
 
@@ -70,7 +70,7 @@ export default function DeploymentSection() {
     });
   });
 
-  const onAzure = Boolean(page?.isAzureStaticWebApps);
+  const onAzure = Boolean(page?.isAzureAppService);
   const deployedByCi = Boolean(buildInfo.ci && buildInfo.commitSha);
   const shortSha = buildInfo.commitSha ? buildInfo.commitSha.slice(0, 7) : null;
   const newerLive =
@@ -81,13 +81,13 @@ export default function DeploymentSection() {
     status = {
       ok: true,
       title: 'Deployment live',
-      text: `You are viewing commit ${shortSha}, built by GitHub Actions run #${buildInfo.runNumber} and served by Azure Static Web Apps over HTTPS.`,
+      text: `You are viewing commit ${shortSha}, built by GitHub Actions run #${buildInfo.runNumber} and served by Azure App Service over HTTPS.`,
     };
   } else if (deployedByCi) {
     status = {
       ok: null,
       title: 'CI build, not on Azure domain',
-      text: `This bundle was built by GitHub Actions (commit ${shortSha}) but is not being served from an *.azurestaticapps.net host right now.`,
+      text: `This bundle was built by GitHub Actions (commit ${shortSha}) but is not being served from an *.azurewebsites.net host right now.`,
     };
   } else {
     status = {
@@ -109,8 +109,8 @@ export default function DeploymentSection() {
           index="06"
           eyebrow="The Destination"
           title="Deployed on"
-          accent="Azure Static Web Apps."
-          lead="This exact page is the final stop of the journey: built by GitHub Actions on every push to main, hosted on the Azure Static Web Apps Free plan and served worldwide over HTTPS."
+          accent="Azure App Service."
+          lead="This exact page is the final stop of the journey: built by GitHub Actions on every push to main, hosted on the Azure App Service Free (F1) plan in Central India and served over HTTPS."
           align="center"
         />
 
@@ -119,7 +119,7 @@ export default function DeploymentSection() {
             <Cloud size={22} />
           </span>
           <span>
-            <strong>Microsoft Azure</strong> · Static Web Apps
+            <strong>Microsoft Azure</strong> · App Service
           </span>
           <span className="plan-badge mono">{hosting.plan} plan</span>
         </div>
@@ -210,20 +210,19 @@ export default function DeploymentSection() {
             </header>
             <ol className="ci-steps">
               <li>
-                A push to <code>main</code> (or a pull request targeting it) starts the workflow.
+                A push to <code>main</code> starts the workflow; pull requests run the build and tests only.
               </li>
               <li>
-                The runner checks out the code, runs <code>npm ci</code> and verifies <code>npm run build</code>.
+                The runner runs <code>npm ci</code> and <code>npm run build</code>, then smoke-tests the production server.
               </li>
               <li>
-                <code>Azure/static-web-apps-deploy@v1</code> builds with <code>app_location: &quot;/&quot;</code>,{' '}
-                <code>output_location: &quot;dist&quot;</code> and no API.
+                <code>azure/webapps-deploy@v3</code> uploads <code>dist</code> plus a dependency-free Node.js server to App
+                Service.
               </li>
               <li>
-                The upload is authorised by the <code>AZURE_STATIC_WEB_APPS_API_TOKEN</code> repository secret – never stored in
-                code.
+                It is authorised by the <code>AZURE_WEBAPP_PUBLISH_PROFILE</code> repository secret, which is never stored in code.
               </li>
-              <li>Pull requests get their own temporary preview URL, removed when the PR closes.</li>
+              <li>A final step confirms the live site reports the commit that was just deployed.</li>
             </ol>
             <a className="text-link mono" href={`${hosting.repositoryUrl}/blob/main/${hosting.workflowPath}`} target="_blank" rel="noreferrer">
               {hosting.workflowPath} <ExternalLink size={12} aria-hidden="true" />
@@ -243,7 +242,7 @@ export default function DeploymentSection() {
                 </InfoRow>
               ))}
             </dl>
-            <p className="fine-print">Plan quotas as published in Microsoft&rsquo;s Azure Static Web Apps documentation.</p>
+            <p className="fine-print">Free (F1) plan limits as published in Microsoft&rsquo;s Azure App Service documentation.</p>
           </article>
         </div>
 

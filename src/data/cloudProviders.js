@@ -4,20 +4,22 @@
  */
 export const hosting = {
   provider: 'Microsoft Azure',
-  service: 'Azure Static Web Apps',
-  plan: 'Free',
+  service: 'Azure App Service',
+  plan: 'Free (F1)',
+  region: 'Central India',
+  runtime: 'Node.js 22 LTS on Linux',
   source: 'GitHub',
   productionBranch: 'main',
-  workflowPath: '.github/workflows/azure-static-web-apps.yml',
-  buildConfig: { app_location: '/', api_location: '', output_location: 'dist' },
+  workflowPath: '.github/workflows/azure-app-service.yml',
   repositoryUrl: 'https://github.com/ABHISHEKTPETKAR08/SingleWeb',
 };
 
 export const freePlanFacts = [
   { label: 'Hosting cost', value: '₹0 / $0' },
-  { label: 'SSL certificate', value: 'Free, auto-managed' },
-  { label: 'Custom domains', value: '2 per app' },
-  { label: 'Bandwidth', value: '100 GB / month per subscription' },
-  { label: 'App size', value: '250 MB max' },
-  { label: 'PR preview environments', value: '3 per app' },
+  { label: 'Region', value: 'Central India' },
+  { label: 'Compute', value: 'Shared, 60 CPU min / day' },
+  { label: 'Memory / storage', value: '1 GB / 1 GB' },
+  { label: 'TLS certificate', value: '*.azurewebsites.net, Microsoft-managed' },
+  { label: 'Always On', value: 'Not available (cold starts)' },
+  { label: 'Custom domains / slots', value: 'Not on F1' },
 ];

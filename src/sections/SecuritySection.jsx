@@ -92,8 +92,8 @@ export default function SecuritySection() {
                 <h3>SSL / TLS certificates</h3>
                 <p>
                   SSL is the retired predecessor of TLS; the name stuck. A certificate binds a domain name to a public key and is
-                  signed by a trusted certificate authority. Azure Static Web Apps issues and renews certificates for its default
-                  domain automatically, at no cost.
+                  signed by a trusted certificate authority. Azure App Service serves every
+                  *.azurewebsites.net site with a Microsoft-managed wildcard certificate, at no cost.
                 </p>
               </div>
             </article>

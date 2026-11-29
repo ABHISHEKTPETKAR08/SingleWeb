@@ -43,17 +43,17 @@ export const pipelineStages = [
     label: 'Deploy',
     title: 'Deployment',
     icon: Rocket,
-    command: 'Azure/static-web-apps-deploy@v1',
+    command: 'azure/webapps-deploy@v3',
     description:
-      'The official Azure action uploads dist to Azure Static Web Apps using a deployment token stored as an encrypted repository secret.',
+      'The official Azure action uploads the build and a tiny Node.js server to Azure App Service, authorised by a publish profile stored as an encrypted repository secret.',
   },
   {
     id: 'live',
     label: 'Live',
     title: 'Application goes live',
     icon: Globe2,
-    command: 'https://<app>.azurestaticapps.net',
+    command: 'https://<app>.azurewebsites.net',
     description:
-      'The new version is served over HTTPS from Azure’s globally distributed static content network, typically within a couple of minutes of the push.',
+      'App Service restarts the app with the new files and serves them over HTTPS, typically a few minutes after the push. The workflow then checks the live site reports the new commit.',
   },
 ];

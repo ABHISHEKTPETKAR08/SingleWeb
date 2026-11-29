@@ -77,7 +77,7 @@ export default function EdgeSection() {
             eyebrow="The World"
             title="Closer to every"
             accent="user on Earth."
-            lead="Once deployed, a static site is no longer a single computer serving a single city. Its files are distributed so a visitor in Bengaluru, Berlin or Boston gets them from a nearby point."
+            lead="A website served from one data centre is fast for people nearby and slower for everyone else. Edge delivery copies its files around the world so a visitor in Bengaluru, Berlin or Boston gets them from a nearby point."
           />
           <div className="concept-list">
             {concepts.map(({ icon: Icon, title, text }, i) => (
@@ -93,9 +93,9 @@ export default function EdgeSection() {
             ))}
           </div>
           <p className="fine-print" data-reveal>
-            On Azure Static Web Apps, static content is served from Azure&rsquo;s globally distributed network. The
-            enterprise-grade edge (Azure Front Door integration) is a Standard-plan feature and is <strong>not</strong> used by
-            this Free-plan project.
+            Honest note: this project runs on a single Azure App Service Free (F1) instance in Central India and does{' '}
+            <strong>not</strong> use a CDN. Azure Front Door or Azure CDN would add real edge delivery, but they are paid
+            services, so they are explained here rather than used.
           </p>
         </div>
       </div>

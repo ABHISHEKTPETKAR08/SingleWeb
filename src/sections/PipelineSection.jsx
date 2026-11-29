@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { Info, Terminal } from 'lucide-react';
 import { ScrollTrigger, useGsap, MQ } from '../animations/gsapConfig';
-import { revealHeadlines, revealOnScroll, sectionEntrance } from '../animations/scrollAnimations';
+import { revealHeadlines, revealOnScroll } from '../animations/scrollAnimations';
 import SectionHeading from '../components/SectionHeading';
 import { pipelineStages } from '../data/pipelineStages';
 import { hosting } from '../data/cloudProviders';
@@ -27,7 +27,6 @@ export default function PipelineSection() {
     };
 
     mm.add(MQ.motion, () => {
-      sectionEntrance(ref.current);
       revealHeadlines(ref.current);
       revealOnScroll(ref.current);
     });
@@ -90,9 +89,8 @@ export default function PipelineSection() {
 
   return (
     <section id="pipeline" className="section pipeline-section" ref={ref} aria-labelledby="pipeline-title">
-      <div className="section-atmosphere" aria-hidden="true">
-        <div className="glow glow-center" />
-      </div>
+      {/* The glow is a background on the section itself: a separate full-screen
+          layer inside a pinned element is reported as a layout shift. */}
       <div className="container pipeline-inner">
         <SectionHeading
           id="pipeline-title"
@@ -114,7 +112,9 @@ export default function PipelineSection() {
         >
           <div className="pipeline-rail" aria-hidden="true">
             <div className="pipeline-rail-fill" />
-            <div className="pipeline-packet" />
+            <div className="pipeline-packet-track">
+              <div className="pipeline-packet" />
+            </div>
           </div>
           {pipelineStages.map((s, i) => {
             const Icon = s.icon;

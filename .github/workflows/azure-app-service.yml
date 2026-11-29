@@ -1,0 +1,140 @@
+name: Build and deploy to Azure App Service
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  # Name of the Azure Web App (App Service, Free F1 plan, Central India).
+  AZURE_WEBAPP_NAME: edgeflow-app
+  NODE_VERSION: '22'
+
+jobs:
+  build:
+    name: Build and test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build (Vite)
+        run: npm run build
+
+      - name: Verify build output
+        run: |
+          test -f dist/index.html || { echo "::error::dist/index.html missing - the build output is broken"; exit 1; }
+          cat dist/build-info.json
+
+      - name: Assemble deployment package
+        run: |
+          mkdir -p package
+          cp -r dist server.mjs package/
+          cat > package/package.json <<'JSON'
+          {
+            "name": "edgeflow",
+            "private": true,
+            "scripts": { "start": "node server.mjs" },
+            "engines": { "node": ">=22" }
+          }
+          JSON
+          ls -la package
+
+      - name: Smoke test the production server
+        working-directory: package
+        run: |
+          PORT=8080 node server.mjs & SERVER=$!
+          sleep 1
+          check() {
+            code=$(curl -s -o /dev/null -w "%{http_code}" "$1")
+            if [ "$code" != "$2" ]; then echo "::error::$1 returned $code, expected $2"; kill $SERVER; exit 1; fi
+            echo "ok $1 -> $code"
+          }
+          check http://localhost:8080/ 200
+          check http://localhost:8080/some/deep/link 200
+          check http://localhost:8080/build-info.json 200
+          check http://localhost:8080/assets/missing.js 404
+          curl -sI http://localhost:8080/ | grep -qi "strict-transport-security" || { echo "::error::security headers missing"; kill $SERVER; exit 1; }
+          kill $SERVER
+
+      - name: Upload deployment package
+        uses: actions/upload-artifact@v4
+        with:
+          name: edgeflow-package
+          path: package
+          retention-days: 7
+
+  deploy:
+    name: Deploy to Azure
+    # Pull requests are build-and-test only: the Free F1 plan has no staging slots.
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: ${{ steps.deploy.outputs.webapp-url }}
+    steps:
+      - name: Check deployment credentials are configured
+        env:
+          PUBLISH_PROFILE: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
+        run: |
+          if [ -z "$PUBLISH_PROFILE" ]; then
+            echo "::error::Repository secret AZURE_WEBAPP_PUBLISH_PROFILE is not set. Add it under Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+
+      - name: Download deployment package
+        uses: actions/download-artifact@v4
+        with:
+          name: edgeflow-package
+          path: package
+
+      - name: Deploy to Azure Web App
+        id: deploy
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: ${{ env.AZURE_WEBAPP_NAME }}
+          publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
+          package: package
+
+      - name: Verify the live site serves this commit
+        env:
+          SITE: ${{ steps.deploy.outputs.webapp-url }}
+        run: |
+          # The Free plan has no Always On, so the first request may cold-start the app.
+          for i in $(seq 1 20); do
+            live=$(curl -s --max-time 30 "$SITE/build-info.json" | grep -o '[0-9a-f]\{40\}' | head -n 1 || true)
+            echo "attempt $i: live commit = ${live:-none}"
+            if [ "$live" = "$GITHUB_SHA" ]; then
+              echo "Live site is serving $GITHUB_SHA"
+              {
+                echo "### EdgeFlow deployment verified"
+                echo "- URL: $SITE"
+                echo "- Live commit: \`$live\`"
+              } >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 15
+          done
+          echo "::error::The live site did not report commit $GITHUB_SHA after deployment"
+          exit 1

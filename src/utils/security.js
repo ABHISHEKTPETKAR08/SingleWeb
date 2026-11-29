@@ -50,7 +50,7 @@ export function readPageSecurity() {
     hostname,
     origin,
     isLocalhost: ['localhost', '127.0.0.1', '[::1]'].includes(hostname),
-    isAzureStaticWebApps: hostname.endsWith('.azurestaticapps.net'),
+    isAzureAppService: hostname.endsWith('.azurewebsites.net'),
   };
 }
 

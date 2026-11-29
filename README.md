@@ -2,16 +2,16 @@
 
 > **One Commit. A World of Possibilities.**
 
-EdgeFlow is an immersive, single-page website that tells the story of how a developer's code travels from a laptop to users all over the world: written locally, committed with Git, built by a CI/CD pipeline, deployed to the cloud, delivered from a global network and protected by HTTPS.
+EdgeFlow is an immersive, single-page website that tells the story of how a developer's code travels from a laptop to users around the world: written locally, committed with Git, built by a CI/CD pipeline, deployed to the cloud and protected by HTTPS.
 
-It is also the real thing it describes. The site is built by **GitHub Actions** and hosted on **Microsoft Azure Static Web Apps (Free plan)**, and the final section shows live, measured information about the deployment you are looking at.
+It is also the real thing it describes. The site is built by **GitHub Actions** and hosted on **Microsoft Azure App Service (Free F1 plan, Central India)**. The final section shows live, measured information about the deployment you are looking at.
 
 | | |
 |---|---|
-| **Live Azure URL** | _Pending: added after the Azure Static Web App is created (see [Deployment status](#deployment-status))_ |
+| **Live Azure URL** | _Pending: added after the Azure Web App is created (see [Deployment status](#deployment-status))_ |
 | **GitHub repository** | https://github.com/ABHISHEKTPETKAR08/SingleWeb |
-| **Workflow** | [`.github/workflows/azure-static-web-apps.yml`](.github/workflows/azure-static-web-apps.yml) |
-| **Hosting** | Azure Static Web Apps, **Free** plan, no API, no backend |
+| **Workflow** | [`.github/workflows/azure-app-service.yml`](.github/workflows/azure-app-service.yml) |
+| **Hosting** | Azure App Service, **Free (F1)** plan, Linux, Node.js 22, Central India: no database, no paid services |
 
 ---
 
@@ -19,35 +19,52 @@ It is also the real thing it describes. The site is built by **GitHub Actions** 
 
 1. [Problem statement](#problem-statement)
 2. [Objectives](#objectives)
-3. [Features](#features)
-4. [Technology stack](#technology-stack)
-5. [Screenshots](#screenshots)
-6. [Architecture](#architecture)
-7. [Folder structure](#folder-structure)
-8. [Local setup](#local-setup)
-9. [Azure Static Web Apps configuration](#azure-static-web-apps-configuration)
-10. [GitHub Actions CI/CD](#github-actions-cicd)
-11. [Deployment procedure](#deployment-procedure)
-12. [HTTPS and SSL/TLS verification](#https-and-ssltls-verification)
-13. [Security configuration](#security-configuration)
-14. [Performance testing](#performance-testing)
-15. [Deployment status](#deployment-status)
-16. [Honesty rules used in this project](#honesty-rules-used-in-this-project)
+3. [Why App Service and not Static Web Apps](#why-app-service-and-not-static-web-apps)
+4. [Features](#features)
+5. [Technology stack](#technology-stack)
+6. [Screenshots](#screenshots)
+7. [Architecture](#architecture)
+8. [Folder structure](#folder-structure)
+9. [Local setup](#local-setup)
+10. [Azure configuration](#azure-configuration)
+11. [GitHub Actions CI/CD](#github-actions-cicd)
+12. [Deployment procedure](#deployment-procedure)
+13. [HTTPS and SSL/TLS verification](#https-and-ssltls-verification)
+14. [Security configuration](#security-configuration)
+15. [Performance testing](#performance-testing)
+16. [Deployment status](#deployment-status)
+17. [Honesty rules used in this project](#honesty-rules-used-in-this-project)
 
 ---
 
 ## Problem statement
 
-Students and new developers often treat "deploying a website" as one opaque step: upload files somewhere and hope. In reality a modern deployment is a chain of separate pieces: version control, automated builds, hosting, content distribution and transport security. **Cloud Computing Task 1** asks for a responsive single-page application that demonstrates that chain for real, using free cloud hosting with edge delivery, Git-based continuous deployment, automated builds and HTTPS.
+Students and new developers often treat "deploying a website" as one opaque step: upload files somewhere and hope. In reality a modern deployment is a chain of separate pieces: version control, automated builds, hosting, content delivery and transport security. **Cloud Computing Task 1** asks for a responsive single-page application that demonstrates that chain for real, using free cloud hosting, Git-based continuous deployment, automated builds and HTTPS.
 
 ## Objectives
 
 - Build a premium, responsive single-page application with six story sections.
-- Host it for free on **Azure Static Web Apps (Free plan)**.
-- Deploy automatically from **GitHub** on every push to `main` (CI/CD), with preview environments for pull requests.
-- Serve it over **HTTPS** with a free, automatically managed TLS certificate.
-- Ship a deployment configuration (`staticwebapp.config.json`) with SPA fallback, caching and security headers.
+- Host it for **free** on Microsoft Azure.
+- Deploy automatically from **GitHub** on every push to `main` (CI/CD), with build-and-test checks on pull requests.
+- Serve it over **HTTPS** with a Microsoft-managed TLS certificate, and redirect HTTP to HTTPS.
+- Ship deployment configuration with SPA fallback, caching and security headers.
 - Show **real**, browser-measured security and performance data, and never fabricated metrics.
+
+## Why App Service and not Static Web Apps
+
+The original plan was **Azure Static Web Apps (Free)**. Creating it failed with `RequestDisallowedByAzure`. The **Azure for Students** subscription has a policy that only allows these regions: `uaenorth`, `southeastasia`, `austriaeast`, `koreacentral`, `centralindia`. Static Web Apps can only be created in East Asia, East US 2, Central US, West US 2 and West Europe, and none of those are on the list.
+
+So the project uses **Azure App Service on the Free (F1) plan in Central India**, which the policy allows and which costs nothing. The trade-offs, stated plainly:
+
+| | Static Web Apps Free (planned) | App Service F1 (used) |
+|---|---|---|
+| Cost | Free | Free |
+| Content delivery | Globally distributed static content | **Single region** (Central India), no CDN |
+| PR preview environments | Yes | No (no deployment slots on F1): PRs get build + test only |
+| Always on | Yes | No: the app sleeps when idle, so the first request after a pause is slower (cold start) |
+| Config | `staticwebapp.config.json` | A small dependency-free Node.js server ([`server.mjs`](server.mjs)) applies the same headers, caching and SPA fallback |
+
+The website's "Edge" section still explains CDNs and edge computing, and says honestly that this deployment does not use a CDN.
 
 ## Features
 
@@ -60,7 +77,7 @@ Students and new developers often treat "deploying a website" as one opaque step
 | 03 | **The Journey: CI/CD Pipeline** | Six-stage interactive pipeline (Write → Commit → Push → Build → Deploy → Live). On desktop the section is pinned and scroll drives the progress line and active stage; on mobile it becomes a vertical timeline. Stages are clickable and keyboard-navigable (arrow keys). Clearly labelled as an educational illustration. |
 | 04 | **The World: Edge Delivery** | Canvas-rendered rotating digital Earth whose continents come from a real (public-domain) Natural Earth land mask, with an origin node, animated delivery arcs, travelling packets and pulsing location markers. Drag to rotate. Explains CDN and edge computing. Labelled as illustrative, not live Azure locations. |
 | 05 | **The Protection: HTTPS** | Glowing shield with a lock that closes **only if the page was really loaded over HTTPS**, an animated TLS handshake, and a **live check** of the page protocol, secure context, HTTP version and the security response headers actually returned by the server. |
-| 06 | **The Destination: Azure** | Azure Static Web Apps branding, deployment architecture, CI/CD explanation, real deployment details (commit SHA, workflow run, branch and build time from GitHub Actions), real HTTPS status, Free-plan facts, **Core Web Vitals measured in your browser**, final CTA and footer. |
+| 06 | **The Destination: Azure** | Azure App Service branding, deployment architecture, CI/CD explanation, real deployment details (commit SHA, workflow run, branch and build time from GitHub Actions), real HTTPS status, Free-plan facts, **Core Web Vitals measured in your browser**, final CTA and footer. |
 
 ### Interaction and motion
 
@@ -86,14 +103,15 @@ Sticky navbar with active-section highlighting, scroll progress bar, smooth scro
 | Icons | Lucide React |
 | Metrics | `web-vitals` (LCP, FCP, CLS, INP, TTFB) + Navigation Timing API |
 | Fonts | Space Grotesk (headings), Inter (body), JetBrains Mono (labels), self-hosted via Fontsource |
-| Hosting | Microsoft Azure Static Web Apps, **Free** plan |
-| CI/CD | GitHub Actions + `Azure/static-web-apps-deploy@v1` |
+| Server | [`server.mjs`](server.mjs): Node.js 22 built-ins only, no npm dependencies |
+| Hosting | Microsoft Azure App Service, **Free (F1)**, Linux, Central India |
+| CI/CD | GitHub Actions + `azure/webapps-deploy@v3` |
 
 Three.js was deliberately **not** used: the cloud is SVG and the globe is a ~200-line Canvas 2D renderer, which keeps the JavaScript small and mobile-friendly.
 
 ## Screenshots
 
-> The screenshots below were captured from the **local production build** (`vite preview`, plain HTTP on localhost) with Playwright. That is why the lock is amber and the deployment card says "Local build" with "Not available": the site reports the truth about where it is running. Screenshots of the live Azure deployment belong in [`evidence/`](evidence/) once it is deployed.
+> Captured with Playwright from the **local production build** served by `server.mjs` on plain HTTP (localhost). That is why the lock is amber and the deployment card says "Local build" / "Not available": the site reports the truth about where it is running. Screenshots of the live Azure site belong in [`evidence/`](evidence/) once it is deployed.
 
 | Hero | Code |
 |---|---|
@@ -111,28 +129,26 @@ Three.js was deliberately **not** used: the cloud is SVG and the globe is a ~200
 
 ```mermaid
 flowchart LR
-    Dev["Developer<br/>(VS Code + Vite dev server)"] -->|git push main| GH["GitHub repository<br/>ABHISHEKTPETKAR08/SingleWeb"]
-    GH -->|push / pull_request| GA["GitHub Actions<br/>npm ci, npm run build"]
-    GA -->|"Azure/static-web-apps-deploy@v1<br/>token = repo secret"| SWA["Azure Static Web Apps<br/>(Free plan)"]
-    SWA --> CDN["Globally distributed<br/>static content"]
-    CDN -->|"HTTPS (free managed TLS cert)"| Users["Users worldwide"]
+    Dev["Developer<br/>(Vite dev server)"] -->|git push main| GH["GitHub repository<br/>ABHISHEKTPETKAR08/SingleWeb"]
+    GH -->|push / pull_request| GA["GitHub Actions<br/>npm ci · npm run build · smoke test"]
+    GA -->|"azure/webapps-deploy@v3<br/>publish profile = repo secret"| AS["Azure App Service<br/>Free F1 · Linux · Central India"]
+    AS -->|"node server.mjs<br/>headers · caching · SPA fallback"| TLS["HTTPS<br/>*.azurewebsites.net certificate"]
+    TLS --> Users["Users"]
 ```
 
 ```
-Developer ──git push──▶ GitHub (main) ──▶ GitHub Actions ──▶ Azure Static Web Apps (Free) ──▶ global static content ──HTTPS──▶ Users
-                                  │                │
-                         pull request ──▶ preview environment (temporary URL, closed with the PR)
+Developer ──git push──▶ GitHub (main) ──▶ GitHub Actions (build + test) ──▶ Azure App Service F1 (Central India) ──HTTPS──▶ Users
+                              │
+                     pull request ──▶ build + smoke test only (no deploy)
 ```
 
 ## Folder structure
 
 ```
 SingleWeb/
-├── .github/workflows/azure-static-web-apps.yml   # CI/CD: build + deploy to Azure SWA
-├── public/
-│   ├── staticwebapp.config.json                  # SPA fallback, headers, caching, MIME types
-│   ├── favicon.svg
-│   └── robots.txt
+├── .github/workflows/azure-app-service.yml   # CI/CD: build, test, deploy, verify live commit
+├── server.mjs                                # dependency-free production server for App Service
+├── public/                                   # favicon.svg, robots.txt (copied into dist/)
 ├── src/
 │   ├── animations/   gsapConfig.js · scrollAnimations.js · parallax.js
 │   ├── components/   Navbar · ScrollProgress · CustomCursor · SectionHeading · Footer · HeroCloud
@@ -142,8 +158,8 @@ SingleWeb/
 │   ├── hooks/        useScrollProgress · usePerformanceMetrics · useSecurityStatus · useInView · useReducedMotion
 │   ├── sections/     HeroSection · CodeSection · PipelineSection · EdgeSection · SecuritySection · DeploymentSection
 │   ├── utils/        performance.js · security.js · buildInfo.js
-│   ├── App.jsx · main.jsx · index.css
-├── evidence/         # submission screenshots and verification notes
+│   └── App.jsx · main.jsx · index.css
+├── evidence/                                 # submission screenshots and verification notes
 ├── index.html · vite.config.js · package.json · README.md
 ```
 
@@ -159,111 +175,106 @@ npm install
 
 | Command | Purpose |
 |---|---|
-| `npm run dev` | Start the Vite dev server with hot reload at http://localhost:5173 |
-| `npm run build` | Create the optimized production build in `dist/` |
-| `npm run preview` | Serve the production build locally at http://localhost:4173 |
+| `npm run dev` | Vite dev server with hot reload at http://localhost:5173 |
+| `npm run build` | Optimized production build in `dist/` |
+| `npm start` | Serve `dist/` with the production server (`server.mjs`) at http://localhost:8080 |
+| `npm run preview` | Vite's own preview server (no security headers) |
 
-The production build writes `dist/index.html`, hashed assets in `dist/assets/`, `dist/staticwebapp.config.json` (copied from `public/`) and `dist/build-info.json`. That last file contains the commit SHA and workflow run ID taken from GitHub Actions environment variables, all `null` locally. It is how the live site and anyone with `curl` can check which commit is deployed.
+`npm run build` also writes `dist/build-info.json`. It contains the commit SHA, branch and workflow run ID taken from GitHub Actions environment variables, all `null` locally. The live site and the workflow's final check both use it to confirm which commit is deployed.
 
-## Azure Static Web Apps configuration
+## Azure configuration
 
 | Setting | Value |
 |---|---|
-| Service | Azure Static Web Apps |
-| Hosting plan | **Free** |
-| Deployment source | GitHub (via the workflow in this repo, using a deployment token) |
-| Production branch | `main` |
-| Build preset | React / Vite (custom) |
-| `app_location` | `/` |
-| `api_location` | `""` (no API) |
-| `output_location` | `dist` |
-| Suggested region | **East Asia** (closest available Static Web Apps region to India; static content itself is served globally) |
+| Service | Azure App Service (Web App) |
+| Publish | Code |
+| Runtime stack | **Node 22 LTS** |
+| Operating system | **Linux** |
+| Region | **Central India** (allowed by the subscription policy) |
+| Pricing plan | **Free F1** |
+| Startup | `npm start` → `node server.mjs` (automatic: the deployed `package.json` has a `start` script) |
+| HTTPS Only | **On** |
+| Deployment | GitHub Actions with a **publish profile** stored as the `AZURE_WEBAPP_PUBLISH_PROFILE` repository secret |
 
-### Free plan facts (from Microsoft's documentation)
+### Free (F1) plan limits (from Microsoft's documentation)
 
-Free SSL certificates, 2 custom domains per app, 100 GB bandwidth per month per subscription, 250 MB max app size, and 3 pre-production (pull request) environments per app. The Free plan has no SLA and **does not** include the Azure Front Door enterprise-grade edge (a Standard-plan add-on), which this project does not use.
+$0 cost · shared compute with **60 CPU minutes per day** · **1 GB** memory · **1 GB** storage · no Always On (cold starts after idle) · no custom domains · no deployment slots · no SLA. Ample for a static site like this.
 
 ## GitHub Actions CI/CD
 
-The workflow [`.github/workflows/azure-static-web-apps.yml`](.github/workflows/azure-static-web-apps.yml) runs on:
+The workflow [`.github/workflows/azure-app-service.yml`](.github/workflows/azure-app-service.yml) runs on:
 
-- `push` to `main` → **production** deployment
-- `pull_request` (opened/synchronize/reopened) targeting `main` → **preview** deployment with its own temporary URL
-- `pull_request` closed → the preview environment is **removed**
-- `workflow_dispatch` → manual re-run
+- `push` to `main` → build, test and **deploy to production**
+- `pull_request` targeting `main` → build and test only (F1 has no staging slots for previews)
+- `workflow_dispatch` → manual run
 
-Steps of the `build_and_deploy` job:
+**Job `build`:**
+1. Checkout, set up Node.js 22 with npm cache.
+2. `npm ci`: install exact versions from `package-lock.json`.
+3. `npm run build`, then verify `dist/index.html` exists.
+4. Assemble the deployment package: `dist/` + `server.mjs` + a minimal `package.json` with no dependencies.
+5. **Smoke test** the real server: `/`, a deep SPA route and `/build-info.json` must return 200, a missing asset must return 404, and security headers must be present.
+6. Upload the package as a workflow artifact.
 
-1. **Checkout** the repository.
-2. **Set up Node.js 22** with npm caching.
-3. **`npm ci`**: install exact versions from `package-lock.json`.
-4. **Build check**: `npm run build`, then verify that `dist/index.html` and `dist/staticwebapp.config.json` exist. Failures produce clear `::error::` annotations.
-5. **Token check**: fails with an explicit message if the `AZURE_STATIC_WEB_APPS_API_TOKEN` secret is missing, instead of an obscure upload error.
-6. **Deploy** with the official `Azure/static-web-apps-deploy@v1` action (`app_location: "/"`, `api_location: ""`, `output_location: "dist"`).
-7. **Summary**: commit, event, deploy outcome and site URL are written to the run's job summary.
+**Job `deploy`** (only on `main`):
+1. Fail with a clear message if the `AZURE_WEBAPP_PUBLISH_PROFILE` secret is missing.
+2. Deploy with the official **`azure/webapps-deploy@v3`** action.
+3. **Verify the live site:** poll `<site>/build-info.json` until it reports the commit SHA that was just deployed. This allows for F1 cold starts. If it never matches, the run fails.
 
-The deployment token is only ever read from the encrypted repository secret **`AZURE_STATIC_WEB_APPS_API_TOKEN`**. It is not in the source code, the README or the frontend bundle.
+The publish profile is only ever read from the encrypted repository secret. It is not in the source code, the README or the frontend bundle.
 
 ## Deployment procedure
 
 One-time setup (requires the Azure account owner):
 
-1. **Create the Static Web App** (Azure Portal → *Create a resource* → *Static Web App*):
-   - Subscription: your subscription. Resource group: reuse an existing one or create e.g. `rg-edgeflow`.
-   - Name: e.g. `edgeflow`. Plan type: **Free**. Region: **East Asia**.
-   - Deployment source: **Other**. Choosing "GitHub" here would make Azure commit a *second* workflow file; this repo already has one.
-
-   Or with the Azure CLI:
-   ```bash
-   az login
-   az account show --query "{name:name, id:id}" -o table
-   az group create --name rg-edgeflow --location eastasia
-   az staticwebapp create --name edgeflow --resource-group rg-edgeflow --location eastasia --sku Free
-   az staticwebapp show --name edgeflow --resource-group rg-edgeflow --query "{host:defaultHostname, sku:sku.name}" -o table
-   ```
-2. **Copy the deployment token**: Portal → the Static Web App → *Overview* → *Manage deployment token*. With the CLI, pipe it directly into GitHub without printing it:
-   ```bash
-   az staticwebapp secrets list --name edgeflow --resource-group rg-edgeflow --query "properties.apiKey" -o tsv \
-     | gh secret set AZURE_STATIC_WEB_APPS_API_TOKEN --repo ABHISHEKTPETKAR08/SingleWeb
-   ```
-   Or paste it in GitHub: *Settings → Secrets and variables → Actions → New repository secret*, name `AZURE_STATIC_WEB_APPS_API_TOKEN`.
-3. **Push to `main`** (or re-run the workflow). GitHub Actions builds and deploys. The site appears at `https://<generated-name>.azurestaticapps.net`.
+1. **Create the Web App:** Azure Portal → *Create a resource* → *Web App*:
+   - Resource group: reuse one or create e.g. `rg-edgeflow`.
+   - Name: e.g. `edgeflow-app` (must be globally unique; if you choose another, update `AZURE_WEBAPP_NAME` in the workflow).
+   - Publish: **Code**. Runtime stack: **Node 22 LTS**. OS: **Linux**. Region: **Central India**.
+   - Pricing plan: create a new Linux plan and select **Free F1**.
+   - *Deployment* tab: leave continuous deployment **disabled** (this repo has its own workflow) and set **Basic authentication** to **Enable**, which is required for publish profiles.
+   - *Review + create* → *Create*.
+2. On the Web App, go to *Settings → Configuration → General settings* and check that **HTTPS Only** is **On**.
+3. Go to *Overview* → **Download publish profile**. In GitHub, go to *Settings → Secrets and variables → Actions → New repository secret* and add it with name **`AZURE_WEBAPP_PUBLISH_PROFILE`** and the whole file contents as the value. Delete the downloaded file afterwards.
+4. **Re-run** the workflow (or push to `main`). The site appears at `https://<app-name>.azurewebsites.net`.
 
 Every later change is just `git push`.
 
 ## HTTPS and SSL/TLS verification
 
-Azure Static Web Apps serves the default `*.azurestaticapps.net` domain over HTTPS with a free certificate that Azure issues and renews automatically. Checks to run against the live URL:
+App Service serves every `*.azurewebsites.net` app over HTTPS with a **Microsoft-managed wildcard certificate**. With **HTTPS Only** on, App Service redirects HTTP to HTTPS at its front end. `server.mjs` also redirects any request that arrives with `X-Forwarded-Proto: http`. Checks against the live URL:
 
 ```bash
 # 1. HTTPS loads and returns 200
-curl -sI https://<app>.azurestaticapps.net/ | head -n 1
-# 2. HTTP is redirected to HTTPS (expect 301/308 + Location: https://...)
-curl -sI http://<app>.azurestaticapps.net/ | grep -iE "^HTTP|^location"
-# 3. Certificate details (issuer, validity dates)
-echo | openssl s_client -connect <app>.azurestaticapps.net:443 -servername <app>.azurestaticapps.net 2>/dev/null | openssl x509 -noout -issuer -subject -dates
+curl -sI https://<app>.azurewebsites.net/ | head -n 1
+# 2. HTTP is redirected to HTTPS (expect 301 + Location: https://...)
+curl -sI http://<app>.azurewebsites.net/ | grep -iE "^HTTP|^location"
+# 3. Certificate issuer, subject and validity dates
+echo | openssl s_client -connect <app>.azurewebsites.net:443 -servername <app>.azurewebsites.net 2>/dev/null | openssl x509 -noout -issuer -subject -dates
 # 4. Security headers
-curl -sI https://<app>.azurestaticapps.net/ | grep -iE "strict-transport|content-security|x-content-type|x-frame|referrer-policy|permissions-policy"
-# 5. SPA fallback on an unknown route (expect 200 and index.html)
-curl -s -o /dev/null -w "%{http_code}\n" https://<app>.azurestaticapps.net/any/deep/link
+curl -sI https://<app>.azurewebsites.net/ | grep -iE "strict-transport|content-security|x-content-type|x-frame|referrer-policy|permissions-policy"
+# 5. SPA fallback on an unknown route (expect 200)
+curl -s -o /dev/null -w "%{http_code}\n" https://<app>.azurewebsites.net/any/deep/link
 # 6. Which commit is live
-curl -s https://<app>.azurestaticapps.net/build-info.json
+curl -s https://<app>.azurewebsites.net/build-info.json
 ```
 
-Inside the site, Section 05 shows the **actual** page protocol, secure-context status, negotiated HTTP version and the security headers the server really returned. Browsers do **not** expose the certificate chain to JavaScript, so the page says so and points you to the padlock in the address bar instead of pretending.
+Inside the site, Section 05 shows the **actual** page protocol, secure-context status, negotiated HTTP version and the security headers the server really returned. Browsers do **not** expose the certificate chain to JavaScript, so the page says so and points you to the padlock in the address bar instead.
 
 ## Security configuration
 
-[`public/staticwebapp.config.json`](public/staticwebapp.config.json) is copied by Vite into the root of `dist/`:
+[`server.mjs`](server.mjs) applies the configuration that `staticwebapp.config.json` would have provided:
 
-- **SPA fallback**: `navigationFallback` rewrites unknown routes to `/index.html` (assets and files with extensions are excluded), and 404s are rewritten to the app.
-- **Caching**: `/assets/*` (content-hashed filenames) → `public, max-age=31536000, immutable`; `index.html` and `build-info.json` → `no-cache`, so new deployments show up immediately.
-- **Security headers** (global):
+- **SPA fallback:** unknown routes without a file extension return `index.html` (200). Missing files with an extension, or under `/assets/`, return a real 404.
+- **Caching:** `/assets/*` (content-hashed) → `public, max-age=31536000, immutable`; HTML and `build-info.json` → `no-cache`; other files → 1 hour.
+- **Security headers on every response:**
   - `Strict-Transport-Security: max-age=31536000; includeSubDomains`
   - `Content-Security-Policy`: `default-src 'self'`, scripts only from self, self-hosted fonts, `frame-ancestors 'none'`, `object-src 'none'`, `upgrade-insecure-requests`. `style-src` allows `'unsafe-inline'` because GSAP and React set inline styles for animation.
   - `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, a restrictive `Permissions-Policy`, and `Cross-Origin-Opener-Policy: same-origin`.
-- **MIME types** for `.json`, `.webmanifest`, `.woff2` and `.svg`.
-- **No API routes, no backend, no authentication.**
+- **Correct MIME types** for HTML, JS, CSS, JSON, SVG, fonts and images; **brotli/gzip** compression for text.
+- **Path-traversal protection** (tested: `/../package.json` and `/%2e%2e/package.json` → 404), only `GET`/`HEAD` allowed (others → 405).
+- **HTTP → HTTPS** redirect based on `X-Forwarded-Proto`.
+- No API, no database, no authentication.
 
 Configuring HSTS is not the same as verifying the HTTP→HTTPS redirect. The redirect must be tested against the live site with `curl` (see above).
 
@@ -271,34 +282,39 @@ Configuring HSTS is not the same as verifying the HTTP→HTTPS redirect. The red
 
 - **In the page:** Section 06 displays LCP, FCP, CLS, INP and TTFB from the `web-vitals` library, rated against the web.dev thresholds, plus DOMContentLoaded, load time, transferred bytes, resource count and HTTP protocol from the Navigation Timing API. Any metric the browser does not report (e.g. LCP/INP in Safari, INP before you interact) shows **"Not available"** or **"Interact to measure"**.
 - **Bundle (measured from `npm run build`):** about 137 KB gzipped for the main JS, about 12 KB gzipped CSS, and a lazily loaded globe chunk of about 3 KB gzipped. Only the needed font subsets download.
+- **Layout stability:** a Playwright trace found the pinned pipeline section caused a CLS of **2.03** while scrolling. The glow layer was moved into the section background and the progress dot switched to `transform`, which brought scroll CLS down to **0.007**.
+- **Cold starts:** F1 has no Always On, so the first request after the app has been idle can take several seconds. TTFB measured on such a visit will be high, and the page shows the real value.
 - **Lighthouse:** run Chrome DevTools → Lighthouse against the live URL for a full audit.
 
 ### Local test results (performed)
 
-Automated Playwright tests against the local production build (`vite preview`):
+Automated Playwright and `curl` tests against the local production build:
 
 | Check | Result |
 |---|---|
-| `npm run build` | ✅ succeeds, no warnings that block the build |
+| `npm run build` | ✅ succeeds |
 | Viewports 1440×900, 1280×800, 768×1024, 390×844 | ✅ all six sections render |
-| Horizontal overflow | ✅ none (`scrollWidth == innerWidth` at all four sizes) |
+| Horizontal overflow | ✅ none (`scrollWidth == innerWidth` at all sizes) |
 | Console errors/warnings, failed requests, broken images | ✅ none |
 | Pipeline stage click + arrow-key navigation | ✅ panel updates (Build → Deployment) |
 | Mobile menu opens, navigates and closes | ✅ |
 | Reduced motion | ✅ 0 hidden elements; code shown fully typed |
-| SPA deep route (`/some/deep/route`) | ✅ 200 with the app (Vite preview; Azure checked separately) |
+| `server.mjs`: SPA deep route / missing asset / traversal / POST | ✅ 200 / 404 / 404 / 405 |
+| `server.mjs`: security headers, cache headers, brotli, HTTP→HTTPS redirect | ✅ all present and correct |
+| Live security panel (served via `server.mjs`) | ✅ detects all 6 security headers |
+| CLS during full scroll | ✅ 0.007 (after fix) |
 
 ## Deployment status
 
-The application, Azure configuration and CI/CD workflow are complete and committed. Creating the Azure resource and adding the deployment-token secret need the Azure account owner's login, so the live URL and live verification results will be added here after the [deployment procedure](#deployment-procedure) is completed.
+The application, server, CI/CD workflow and documentation are complete and committed. Creating the Azure Web App and adding the publish-profile secret need the Azure account owner's login. The live URL and live verification results will be added here once the [deployment procedure](#deployment-procedure) is done.
 
 ## Honesty rules used in this project
 
 - No invented deployment IDs, build numbers, uptime or performance numbers. Build data comes from GitHub Actions environment variables, and metrics are measured in the visitor's browser.
 - Unavailable values render as **"Not available"**.
-- The pipeline and globe are labelled as **educational illustrations**. Globe locations are not Azure data-centre locations.
+- The pipeline and globe are labelled as **educational illustrations**. Globe locations are not Azure data-centre locations, and the site states that this deployment uses no CDN.
 - The HTTPS lock closes only when the page truly loaded over HTTPS.
 
 ---
 
-Built for **Cloud Computing Task 1**. Hosted on Azure Static Web Apps (Free).
+Built for **Cloud Computing Task 1**. Hosted on Azure App Service (Free F1).
