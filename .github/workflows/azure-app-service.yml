@@ -18,7 +18,9 @@ concurrency:
 
 env:
   # Name of the Azure Web App (App Service, Free F1 plan, Central India).
-  AZURE_WEBAPP_NAME: edgeflow-app
+  AZURE_WEBAPP_NAME: edgleflow-app
+  # Default domain shown on the Web App's Overview page (unique default hostname).
+  SITE_HOST: edgleflow-app-eucegdhuc5ajgpea.centralindia-01.azurewebsites.net
   NODE_VERSION: '22'
 
 jobs:
@@ -92,7 +94,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: production
-      url: ${{ steps.deploy.outputs.webapp-url }}
+      url: https://${{ env.SITE_HOST }}
     steps:
       - name: Check deployment credentials are configured
         env:
@@ -119,7 +121,7 @@ jobs:
 
       - name: Verify the live site serves this commit
         env:
-          SITE: ${{ steps.deploy.outputs.webapp-url }}
+          SITE: https://${{ env.SITE_HOST }}
         run: |
           # The Free plan has no Always On, so the first request may cold-start the app.
           for i in $(seq 1 20); do
@@ -138,3 +140,37 @@ jobs:
           done
           echo "::error::The live site did not report commit $GITHUB_SHA after deployment"
           exit 1
+
+      - name: Live checks (HTTPS, redirect, certificate, headers, SPA fallback)
+        env:
+          HOST: ${{ env.SITE_HOST }}
+        run: |
+          fail=0
+          echo "== HTTPS =="
+          code=$(curl -s -o /dev/null -w "%{http_code}" "https://$HOST/")
+          echo "GET https://$HOST/ -> $code"; [ "$code" = "200" ] || fail=1
+
+          echo "== HTTP -> HTTPS redirect =="
+          curl -sI --max-time 30 "http://$HOST/" | grep -iE "^HTTP|^location" | tee /tmp/redirect.txt
+          grep -qiE "^location: *https://" /tmp/redirect.txt || { echo "::error::HTTP is not redirected to HTTPS"; fail=1; }
+
+          echo "== TLS certificate =="
+          echo | openssl s_client -connect "$HOST:443" -servername "$HOST" 2>/dev/null > /tmp/tls.txt
+          openssl x509 -in /tmp/tls.txt -noout -subject -issuer -dates
+          grep -E "Verify return code|Protocol *:" /tmp/tls.txt || true
+          grep -q "Verify return code: 0 (ok)" /tmp/tls.txt || { echo "::error::TLS certificate did not verify"; fail=1; }
+
+          echo "== Security headers =="
+          curl -sI "https://$HOST/" > /tmp/headers.txt
+          for h in strict-transport-security content-security-policy x-content-type-options x-frame-options referrer-policy permissions-policy; do
+            if grep -qi "^$h:" /tmp/headers.txt; then echo "present: $h"; else echo "::error::missing header $h"; fail=1; fi
+          done
+
+          echo "== SPA fallback =="
+          code=$(curl -s -o /dev/null -w "%{http_code}" "https://$HOST/some/deep/link")
+          echo "GET /some/deep/link -> $code"; [ "$code" = "200" ] || fail=1
+
+          echo "== Live build info =="
+          curl -s "https://$HOST/build-info.json"
+
+          exit $fail

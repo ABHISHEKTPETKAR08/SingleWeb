@@ -229,7 +229,7 @@ One-time setup (requires the Azure account owner):
 
 1. **Create the Web App:** Azure Portal → *Create a resource* → *Web App*:
    - Resource group: reuse one or create e.g. `rg-edgeflow`.
-   - Name: e.g. `edgeflow-app` (must be globally unique; if you choose another, update `AZURE_WEBAPP_NAME` in the workflow).
+   - Name: `edgleflow-app` (must be globally unique; the workflow's `AZURE_WEBAPP_NAME` and `SITE_HOST` must match the app name and its default domain).
    - Publish: **Code**. Runtime stack: **Node 22 LTS**. OS: **Linux**. Region: **Central India**.
    - Pricing plan: create a new Linux plan and select **Free F1**.
    - *Deployment* tab: leave continuous deployment **disabled** (this repo has its own workflow) and set **Basic authentication** to **Enable**, which is required for publish profiles.
