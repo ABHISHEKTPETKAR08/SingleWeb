@@ -1,0 +1,21 @@
+============================================================
+ IEEE 802.11 ESS (2 BSS + wired DS) | scenario = users
+============================================================
+ Domain 0 (wired DS): 0.0.0 SERVER, 0.0.1 DS-SWITCH
+ Domain 1 (BSS1)    : 1.0.0 AP1 + 4 STA    Domain 2 (BSS2): 2.0.0 AP2 + 4 STA
+ 6 transmitters, CBR 512 B every 0.050 s (81.92 kb/s each), 802.11 data 2 Mb/s
+INITIALIZE THE LIST xListHead
+INITIALIZE THE LIST xListHead
+  flow 1 : B1-STA1 -> SERVER                 1.0.1 -> 0.0.0
+  flow 2 : B2-STA1 -> SERVER                 2.0.1 -> 0.0.0
+  flow 3 : B1-STA2 -> B2-STA2 (inter-BSS)    1.0.2 -> 2.0.2
+  flow 4 : B1-STA3 -> SERVER                 1.0.3 -> 0.0.0
+  flow 5 : B2-STA3 -> B1-STA4 (inter-BSS)    2.0.3 -> 1.0.4
+  flow 6 : B2-STA4 -> SERVER                 2.0.4 -> 0.0.0
+Running ESS simulation (6 transmitters, interval 0.05 s, 20.0 s) ...
+SORTING LISTS ...DONE!
+SORTING LISTS ...DONE!
+Simulation finished: traces/ess_users.tr  traces/ess_users.nam
+num_nodes is set 10
+channel.cc:sendUp - Calc highestAntennaZ_ and distCST_
+highestAntennaZ_ = 1.5,  distCST_ = 550.0

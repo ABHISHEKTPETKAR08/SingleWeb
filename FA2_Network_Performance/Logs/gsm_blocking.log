@@ -1,0 +1,10 @@
+============================================================
+ GSM-INSPIRED TDMA CELL (native ns-2 Mac/Tdma) | scenario = blocking
+============================================================
+ Carrier rate 2.000 Mb/s | max 8 radios (slots) per carrier | slot = 600 B = 2.40 ms
+ Expected frame = preamble + BTS + 8 MS = 10 slots = 24.0 ms -> max 41.7 pkt/s per MS
+ Radios needing a slot: BTS + 8 MS = 9 (limit 8)
+ Offered load per MS = 81.92 kb/s (512 B every 0.050 s = 20 pkt/s)
+INITIALIZE THE LIST xListHead
+num_nodes is set 9
+Too many nodes taking part in the simulations, aborting...

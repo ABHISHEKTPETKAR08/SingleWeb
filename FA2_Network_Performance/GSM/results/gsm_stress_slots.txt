@@ -1,0 +1,12 @@
+TDMA slot allocation measured from gsm_stress.tr (MAC 's' events)
+  slot duration  : 2.400 ms
+  frame period   : 19.200 ms  = 8 slots
+  frames per s   : 52.08  -> max 52.08 packets/s per radio
+  node      role    slot index (count of MAC tx)       MAC data tx
+  _1_       MS1     TS0:931                                    931
+  _2_       MS2     TS1:929                                    929
+  _3_       MS3     TS2:928                                    928
+  _4_       MS4     TS3:927                                    927
+  _5_       MS5     TS4:925                                    925
+  _6_       MS6     TS5:924                                    924
+  slots carrying MS data: [0, 1, 2, 3, 4, 5]; remaining slot(s) of the 8-slot frame = preamble/BTS (BTS sends no data on the uplink-only scenario)

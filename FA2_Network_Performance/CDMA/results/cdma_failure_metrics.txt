@@ -1,0 +1,20 @@
+==================== cdma_failure ====================
+Packets sent              : 1020
+Packets received          : 739
+Packets lost              : 281
+Duplicate receptions      : 0 (ignored)
+Packet delivery ratio     : 72.45 %
+Packet loss ratio         : 27.55 %
+Received payload bytes    : 378368
+Measurement duration      : 17.0041 s (first tx 1.0000 -> last rx 18.0041)
+Throughput                : 178.01 kbps
+Average end-to-end delay  : 48.133 ms
+Per-flow (src->dst : sent recv PDR% delay_ms)
+   n3->n1      MS2 (code W2) -> BS: despreader             :    340    299   87.94    48.133
+   n4->n1      MS3 (code W3) -> BS: despreader             :    340    219   64.41    48.133
+   n2->n1      MS1 (code W1) -> BS: despreader             :    340    221   65.00    48.133
+Drop events (cbr) by layer/reason or link:
+   link 0-1       : 2
+   link 4-0       : 80
+   link 2-0       : 79
+CSV,cdma_failure,1020,739,281,72.45,27.55,178.01,48.133,17.0041,0

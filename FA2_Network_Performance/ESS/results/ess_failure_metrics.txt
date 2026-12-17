@@ -1,0 +1,18 @@
+==================== ess_failure ====================
+Packets sent              : 1020
+Packets received          : 860
+Packets lost              : 160
+Duplicate receptions      : 0 (ignored)
+Packet delivery ratio     : 84.31 %
+Packet loss ratio         : 15.69 %
+Received payload bytes    : 440320
+Measurement duration      : 16.9654 s (first tx 1.0000 -> last rx 17.9654)
+Throughput                : 207.63 kbps
+Average end-to-end delay  : 7.466 ms
+Per-flow (src->dst : sent recv PDR% delay_ms)
+   n7->n0      B2-STA1 -> SERVER                           :    340    340  100.00     6.397
+   n4->n0      B1-STA1 -> SERVER                           :    340    260   76.47     6.405
+   n5->n8      B1-STA2 -> B2-STA2                          :    340    260   76.47     9.924
+Drop events (cbr) by layer/reason or link:
+   none
+CSV,ess_failure,1020,860,160,84.31,15.69,207.63,7.466,16.9654,0

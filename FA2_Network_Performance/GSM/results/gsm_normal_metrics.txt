@@ -1,0 +1,18 @@
+==================== gsm_normal ====================
+Packets sent              : 1020
+Packets received          : 1020
+Packets lost              : 0
+Duplicate receptions      : 0 (ignored)
+Packet delivery ratio     : 100.00 %
+Packet loss ratio         : 0.00 %
+Received payload bytes    : 522240
+Measurement duration      : 16.9759 s (first tx 1.0000 -> last rx 17.9759)
+Throughput                : 246.11 kbps
+Average end-to-end delay  : 16.246 ms
+Per-flow (src->dst : sent recv PDR% delay_ms)
+   n3->n0      MS3 -> BTS(sink)                            :    340    340  100.00    19.034
+   n2->n0      MS2 -> BTS(sink)                            :    340    340  100.00    15.576
+   n1->n0      MS1 -> BTS(sink)                            :    340    340  100.00    14.129
+Drop events (cbr) by layer/reason or link:
+   none
+CSV,gsm_normal,1020,1020,0,100.00,0.00,246.11,16.246,16.9759,0

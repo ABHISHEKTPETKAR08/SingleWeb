@@ -1,0 +1,14 @@
+============================================================
+ GSM-INSPIRED TDMA CELL (native ns-2 Mac/Tdma) | scenario = users
+============================================================
+ Carrier rate 2.000 Mb/s | max 8 radios (slots) per carrier | slot = 600 B = 2.40 ms
+ Expected frame = preamble + BTS + 6 MS = 8 slots = 19.2 ms -> max 52.1 pkt/s per MS
+ Radios needing a slot: BTS + 6 MS = 7 (limit 8)
+ Offered load per MS = 81.92 kb/s (512 B every 0.050 s = 20 pkt/s)
+INITIALIZE THE LIST xListHead
+Running GSM-inspired TDMA simulation (6 MS, interval 0.05 s, 20.0 s) ...
+SORTING LISTS ...DONE!
+Simulation finished: traces/gsm_users.tr  traces/gsm_users.nam
+num_nodes is set 7
+channel.cc:sendUp - Calc highestAntennaZ_ and distCST_
+highestAntennaZ_ = 1.5,  distCST_ = 550.0

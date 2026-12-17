@@ -1,0 +1,6 @@
+mission,scenario,description,transmitters,cbr_interval_s,offered_kbps,sent,received,lost,pdr_pct,loss_pct,throughput_kbps,avg_delay_ms,duration_s,duplicates,awk_python_match
+CDMA,normal,"baseline: 3 tx, 0.05 s",3,0.05,245.76,1020,1020,0,100.0,0.0,245.7,48.133,17.0041,0,yes
+CDMA,users,"increased users: 6 tx, 0.05 s",6,0.05,491.52,2040,1811,229,88.77,11.23,436.01,48.133,17.0131,0,yes
+CDMA,traffic,"high traffic: 3 tx, 0.01 s",3,0.01,1228.8,5100,3135,1965,61.47,38.53,718.51,832.158,17.8717,0,yes
+CDMA,stress,6 tx + high traffic 0.01 s,6,0.01,2457.6,10198,6268,3930,61.46,38.54,1436.31,818.84,17.8747,0,yes
+CDMA,failure,"failure event, 3 tx, 0.05 s",3,0.05,245.76,1020,739,281,72.45,27.55,178.01,48.133,17.0041,0,yes
