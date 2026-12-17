@@ -1,0 +1,6 @@
+mission,scenario,description,transmitters,cbr_interval_s,offered_kbps,sent,received,lost,pdr_pct,loss_pct,throughput_kbps,avg_delay_ms,duration_s,duplicates,awk_python_match
+ESS,normal,"baseline: 3 tx, 0.05 s",3,0.05,245.76,1020,1020,0,100.0,0.0,246.25,7.562,16.9661,0,yes
+ESS,users,"increased users: 6 tx, 0.05 s",6,0.05,491.52,2040,2039,1,99.95,0.05,492.07,8.998,16.9728,0,yes
+ESS,traffic,"high traffic: 3 tx, 0.01 s",3,0.01,1228.8,5100,5100,0,100.0,0.0,1228.4,8.617,17.0056,0,yes
+ESS,stress,6 tx + high traffic 0.01 s,6,0.01,2457.6,10198,7233,2965,70.93,29.07,1656.68,758.645,17.883,0,yes
+ESS,failure,"failure event, 3 tx, 0.05 s",3,0.05,245.76,1020,860,160,84.31,15.69,207.63,7.466,16.9654,0,yes

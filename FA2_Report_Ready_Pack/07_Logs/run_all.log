@@ -1,0 +1,62 @@
+FA-2 run_all.sh started 2026-12-17 14:53:58 UTC on Linux 6.18.44-fc-v2771
+ns 2.35
+>>> (CDMA) ns cdma.tcl normal
+    exit=0  wall=0.1s  trace=293225 bytes
+>>> (CDMA) ns cdma.tcl users
+    exit=0  wall=0.1s  trace=538113 bytes
+>>> (CDMA) ns cdma.tcl traffic
+    exit=0  wall=0.1s  trace=1114452 bytes
+>>> (CDMA) ns cdma.tcl stress
+    exit=0  wall=0.2s  trace=2176541 bytes
+>>> (CDMA) ns cdma.tcl failure
+    exit=0  wall=0.1s  trace=236951 bytes
+>>> (GSM) ns gsm.tcl normal
+    exit=0  wall=0.1s  trace=503680 bytes
+>>> (GSM) ns gsm.tcl users
+    exit=0  wall=0.1s  trace=1019088 bytes
+>>> (GSM) ns gsm.tcl traffic
+    exit=0  wall=0.2s  trace=2443058 bytes
+>>> (GSM) ns gsm.tcl stress
+    exit=0  wall=0.3s  trace=4374571 bytes
+>>> (GSM) ns gsm.tcl failure
+    exit=0  wall=0.1s  trace=489527 bytes
+>>> (ESS) ns ess.tcl normal
+    exit=0  wall=0.2s  trace=1163992 bytes
+>>> (ESS) ns ess.tcl users
+    exit=0  wall=0.2s  trace=2344593 bytes
+>>> (ESS) ns ess.tcl traffic
+    exit=0  wall=0.4s  trace=5841906 bytes
+>>> (ESS) ns ess.tcl stress
+    exit=0  wall=0.8s  trace=9071883 bytes
+>>> (ESS) ns ess.tcl failure
+    exit=0  wall=0.2s  trace=1060577 bytes
+>>> (GSM) ns gsm.tcl blocking   (EXPECTED abort: 9 radios > 8 TDMA slots)
+    exit=255 (non-zero expected)
+>>> CDMA spreading demo ok
+>>> GSM slot analysis ok
+>>> ESS inter-BSS path ok
+>>> analysis ok (AWK == Python)
+>>> graphs ok
+FA-2 Network Performance Quest - measured results (NS-2.35 traces)
+PDR=recv/sent*100  Loss=lost/sent*100  Throughput=recv bytes*8/(T_last_rx-T_first_tx)/1000
+
+Mission Scenario  Tx Int(s)   Sent   Recv   Lost    PDR%   Loss%  Thr(kbps)  Delay(ms)
+--------------------------------------------------------------------------------------
+CDMA   normal     3   0.05   1020   1020      0  100.00    0.00     245.70     48.133
+CDMA   users      6   0.05   2040   1811    229   88.77   11.23     436.01     48.133
+CDMA   traffic    3   0.01   5100   3135   1965   61.47   38.53     718.51    832.158
+CDMA   stress     6   0.01  10198   6268   3930   61.46   38.54    1436.31    818.840
+CDMA   failure    3   0.05   1020    739    281   72.45   27.55     178.01     48.133
+GSM    normal     3   0.05   1020   1020      0  100.00    0.00     246.11     16.246
+GSM    users      6   0.05   2040   2033      7   99.66    0.34     490.11     22.876
+GSM    traffic    3   0.01   5100   4384    716   85.96   14.04    1020.98    539.354
+GSM    stress     6   0.01  10198   5564   4634   54.56   45.44    1269.63    908.887
+GSM    failure    3   0.05   1020    891    129   87.35   12.65     214.98     16.360
+ESS    normal     3   0.05   1020   1020      0  100.00    0.00     246.25      7.562
+ESS    users      6   0.05   2040   2039      1   99.95    0.05     492.07      8.998
+ESS    traffic    3   0.01   5100   5100      0  100.00    0.00    1228.40      8.617
+ESS    stress     6   0.01  10198   7233   2965   70.93   29.07    1656.68    758.645
+ESS    failure    3   0.05   1020    860    160   84.31   15.69     207.63      7.466
+
+==================== cdma_normal ====================
+run_all.sh finished 2026-12-17 14:54:10 UTC

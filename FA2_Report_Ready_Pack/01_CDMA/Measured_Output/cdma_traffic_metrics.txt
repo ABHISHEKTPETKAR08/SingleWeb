@@ -1,0 +1,20 @@
+==================== cdma_traffic ====================
+Packets sent              : 5100
+Packets received          : 3135
+Packets lost              : 1965
+Duplicate receptions      : 0 (ignored)
+Packet delivery ratio     : 61.47 %
+Packet loss ratio         : 38.53 %
+Received payload bytes    : 1605120
+Measurement duration      : 17.8717 s (first tx 1.0000 -> last rx 18.8717)
+Throughput                : 718.51 kbps
+Average end-to-end delay  : 832.158 ms
+Per-flow (src->dst : sent recv PDR% delay_ms)
+   n3->n1      MS2 (code W2) -> BS: despreader             :   1700   1045   61.47   832.158
+   n4->n1      MS3 (code W3) -> BS: despreader             :   1700   1045   61.47   832.158
+   n2->n1      MS1 (code W1) -> BS: despreader             :   1700   1045   61.47   832.158
+Drop events (cbr) by layer/reason or link:
+   link 3-0       : 655
+   link 4-0       : 655
+   link 2-0       : 655
+CSV,cdma_traffic,5100,3135,1965,61.47,38.53,718.51,832.158,17.8717,0

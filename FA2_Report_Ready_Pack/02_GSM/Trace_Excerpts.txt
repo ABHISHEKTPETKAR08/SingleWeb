@@ -1,0 +1,62 @@
+Lines copied verbatim from the NS-2.35 trace files of the complete project (FA2_Network_Performance/). The full traces are in FA2_Complete_Project.zip.
+
+==== First 25 lines of GSM/traces/gsm_normal.tr (old wireless trace format)
+$ head -n 25 GSM/traces/gsm_normal.tr
+v 0.5 eval {set sim_annotation {GSM-inspired TDMA: BTS + 3 MS, frame = preamble + 4 slots, one slot per radio}}
+s 1.000000000 _1_ AGT  --- 0 cbr 512 [0 0 0 0] ------- [1:0 0:0 32 0] [0] 0 0
+r 1.000000000 _1_ RTR  --- 0 cbr 512 [0 0 0 0] ------- [1:0 0:0 32 0] [0] 0 0
+s 1.000000000 _1_ RTR  --- 0 cbr 512 [0 0 0 0] ------- [1:0 0:0 32 0] [0] 0 0
+s 1.003000000 _2_ AGT  --- 1 cbr 512 [0 0 0 0] ------- [2:0 0:1 32 0] [0] 0 0
+r 1.003000000 _2_ RTR  --- 1 cbr 512 [0 0 0 0] ------- [2:0 0:1 32 0] [0] 0 0
+s 1.003000000 _2_ RTR  --- 1 cbr 512 [0 0 0 0] ------- [2:0 0:1 32 0] [0] 0 0
+s 1.006000000 _3_ AGT  --- 2 cbr 512 [0 0 0 0] ------- [3:0 0:2 32 0] [0] 0 0
+r 1.006000000 _3_ RTR  --- 2 cbr 512 [0 0 0 0] ------- [3:0 0:2 32 0] [0] 0 0
+s 1.006000000 _3_ RTR  --- 2 cbr 512 [0 0 0 0] ------- [3:0 0:2 32 0] [0] 0 0
+s 1.012800000 _1_ MAC  --- 0 ARP 80 [0 ffffffff 1 0] ------- [REQUEST 1/1 0/0]
+r 1.013120500 _0_ MAC  --- 0 ARP 28 [0 ffffffff 1 0] ------- [REQUEST 1/1 0/0]
+r 1.013120866 _2_ MAC  --- 0 ARP 28 [0 ffffffff 1 0] ------- [REQUEST 1/1 0/0]
+r 1.013120866 _3_ MAC  --- 0 ARP 28 [0 ffffffff 1 0] ------- [REQUEST 1/1 0/0]
+s 1.015200000 _2_ MAC  --- 0 ARP 80 [0 ffffffff 2 0] ------- [REQUEST 2/2 0/0]
+r 1.015520500 _0_ MAC  --- 0 ARP 28 [0 ffffffff 2 0] ------- [REQUEST 2/2 0/0]
+r 1.015520866 _1_ MAC  --- 0 ARP 28 [0 ffffffff 2 0] ------- [REQUEST 2/2 0/0]
+r 1.015520866 _3_ MAC  --- 0 ARP 28 [0 ffffffff 2 0] ------- [REQUEST 2/2 0/0]
+s 1.017600000 _3_ MAC  --- 0 ARP 80 [0 ffffffff 3 0] ------- [REQUEST 3/3 0/0]
+r 1.017920500 _0_ MAC  --- 0 ARP 28 [0 ffffffff 3 0] ------- [REQUEST 3/3 0/0]
+r 1.017920866 _2_ MAC  --- 0 ARP 28 [0 ffffffff 3 0] ------- [REQUEST 3/3 0/0]
+r 1.017920866 _1_ MAC  --- 0 ARP 28 [0 ffffffff 3 0] ------- [REQUEST 3/3 0/0]
+s 1.022400000 _0_ MAC  --- 0 ARP 80 [5 1 0 0] ------- [REPLY 0/0 1/1]
+r 1.022720500 _1_ MAC  --- 0 ARP 28 [5 1 0 0] ------- [REPLY 0/0 1/1]
+s 1.034400000 _0_ MAC  --- 0 ARP 80 [5 2 0 0] ------- [REPLY 0/0 2/2]
+
+==== Life of CBR packet uid 0 (MS1 -> BTS) in gsm_normal.tr: AGT send, MAC send in its slot, MAC/AGT receive
+$ awk '$6==0 && $7=="cbr"' GSM/traces/gsm_normal.tr
+s 1.000000000 _1_ AGT  --- 0 cbr 512 [0 0 0 0] ------- [1:0 0:0 32 0] [0] 0 0
+r 1.000000000 _1_ RTR  --- 0 cbr 512 [0 0 0 0] ------- [1:0 0:0 32 0] [0] 0 0
+s 1.000000000 _1_ RTR  --- 0 cbr 512 [0 0 0 0] ------- [1:0 0:0 32 0] [0] 0 0
+s 1.036800000 _1_ MAC  --- 0 cbr 564 [5 0 1 0] ------- [1:0 0:0 32 0] [0] 0 0
+r 1.039056500 _0_ MAC  --- 0 cbr 512 [5 0 1 0] ------- [1:0 0:0 32 0] [0] 1 0
+r 1.039081500 _0_ AGT  --- 0 cbr 512 [5 0 1 0] ------- [1:0 0:0 32 0] [0] 1 0
+
+==== MAC-layer transmissions of the three MSs between t = 5.00 s and 5.05 s (TDMA slots) in gsm_normal.tr
+$ awk '$1=="s" && $4=="MAC" && $7=="cbr" && $2>=5.0 && $2<5.05' GSM/traces/gsm_normal.tr
+s 5.008800000 _1_ MAC  --- 240 cbr 564 [5 0 1 0] ------- [1:0 0:0 32 0] [80] 0 0
+s 5.011200000 _2_ MAC  --- 241 cbr 564 [5 0 2 0] ------- [2:0 0:1 32 0] [80] 0 0
+s 5.025600000 _3_ MAC  --- 242 cbr 564 [5 0 3 0] ------- [3:0 0:2 32 0] [80] 0 0
+
+==== First 10 interface-queue drops (D IFQ) in gsm_traffic.tr
+$ grep -m 10 '^D.*IFQ' GSM/traces/gsm_traffic.tr
+D 1.010000000 _1_ IFQ  ARP 0 cbr 512 [0 0 1 0] ------- [1:0 0:0 32 0] [0] 0 0
+D 1.013000000 _2_ IFQ  ARP 1 cbr 512 [0 0 2 0] ------- [2:0 0:1 32 0] [0] 0 0
+D 1.016000000 _3_ IFQ  ARP 2 cbr 512 [0 0 3 0] ------- [3:0 0:2 32 0] [0] 0 0
+D 1.020000000 _1_ IFQ  ARP 3 cbr 512 [0 0 1 0] ------- [1:0 0:0 32 0] [1] 0 0
+D 1.023000000 _2_ IFQ  ARP 4 cbr 512 [0 0 2 0] ------- [2:0 0:1 32 0] [1] 0 0
+D 1.026000000 _3_ IFQ  ARP 5 cbr 512 [0 0 3 0] ------- [3:0 0:2 32 0] [1] 0 0
+D 1.033000000 _2_ IFQ  ARP 7 cbr 512 [0 0 2 0] ------- [2:0 0:1 32 0] [2] 0 0
+D 1.033000000 _2_ IFQ  ARP 10 cbr 512 [0 0 2 0] ------- [2:0 0:1 32 0] [3] 0 0
+D 1.036000000 _3_ IFQ  ARP 8 cbr 512 [0 0 3 0] ------- [3:0 0:2 32 0] [2] 0 0
+D 1.036000000 _3_ IFQ  ARP 11 cbr 512 [0 0 3 0] ------- [3:0 0:2 32 0] [3] 0 0
+
+==== Mobility record of MS2 in gsm_failure.tr
+$ grep -m 4 '^M ' GSM/traces/gsm_failure.tr
+M 8.00000 2 (370.10, 425.00, 0.00), (980.00, 980.00), 150.00
+M 14.00000 2 (980.00, 980.00, 0.00), (425.00, 630.00), 150.00

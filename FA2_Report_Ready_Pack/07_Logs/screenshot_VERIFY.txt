@@ -1,0 +1,46 @@
+screenshot                                           size  stddev  colours                closest other screenshot   diff px  status
+CDMA/01_topology.png                           1920x1080     98.2     1841                     GSM/01_topology.png    153416  OK
+CDMA/02_terminal_execution.png                 1920x1080     32.4      732     GSM/06b_failure_slot_exhaustion.png     65947  OK
+CDMA/03_nam_initial.png                        1920x1080     31.7     1156      GSM/06_failure_out_of_coverage.png     26955  OK
+CDMA/04_nam_active_transmission.png            1920x1080     39.3     1314          CDMA/06b_failure_bs_outage.png      9175  OK
+CDMA/05_increased_users.png                    1920x1080     38.1     1918      GSM/06_failure_out_of_coverage.png     60868  OK
+CDMA/05b_high_traffic.png                      1920x1080     51.2     1573     CDMA/04_nam_active_transmission.png     77658  OK
+CDMA/06_failure_code_collision.png             1920x1080     37.1     1245                 CDMA/03_nam_initial.png     30839  OK
+CDMA/06b_failure_bs_outage.png                 1920x1080     39.0     1318     CDMA/04_nam_active_transmission.png      9175  OK
+CDMA/07_trace_file.png                         1920x1080     36.5      686     GSM/06b_failure_slot_exhaustion.png     99799  OK
+CDMA/08_performance_output.png                 1920x1080     34.0      742           ESS/08_performance_output.png     52206  OK
+CDMA/09_performance_graphs.png                 1920x1080     96.3     1080           ESS/09_performance_graphs.png    244037  OK
+CDMA/10_spreading_despreading_terminal.png     1920x1080     37.0      757     GSM/06b_failure_slot_exhaustion.png    151532  OK
+CDMA/11_spreading_despreading_figure.png       1920x1080    124.0     1942    COMPARISON/03_failure_timeseries.png    443378  OK
+COMPARISON/01_results_table.png                1920x1080     43.5      724     GSM/06b_failure_slot_exhaustion.png    158941  OK
+COMPARISON/02_dashboard_all_metrics.png        1920x1080    101.5     2258           ESS/09_performance_graphs.png    490334  OK
+COMPARISON/03_failure_timeseries.png           1920x1080    115.4     2376          COMPARISON/04_traffic_load.png    346794  OK
+COMPARISON/04_traffic_load.png                 1920x1080    105.2     2068    COMPARISON/03_failure_timeseries.png    346794  OK
+COMPARISON/05_node_count.png                   1920x1080    124.0     2423   GSM/11_timeslot_allocation_figure.png    843539  OK
+ESS/01_topology.png                            1920x1080     97.4     1869                     GSM/01_topology.png    136454  OK
+ESS/02_terminal_execution.png                  1920x1080     31.8      724     GSM/06b_failure_slot_exhaustion.png     63669  OK
+ESS/03_nam_initial.png                         1920x1080     30.5     1110      ESS/04_nam_active_transmission.png      4564  OK
+ESS/04_nam_active_transmission.png             1920x1080     31.6     1146                  ESS/03_nam_initial.png      4564  OK
+ESS/05_increased_users.png                     1920x1080     31.8     1294      ESS/04_nam_active_transmission.png     14270  OK
+ESS/05b_high_traffic.png                       1920x1080     41.5     1691              ESS/05_increased_users.png     41791  OK
+ESS/06_failure_ds_link_down.png                1920x1080     30.5     1137                  ESS/03_nam_initial.png      6498  OK
+ESS/07_trace_file.png                          1920x1080     42.1      665     GSM/06b_failure_slot_exhaustion.png    142495  OK
+ESS/08_performance_output.png                  1920x1080     33.7      745           GSM/08_performance_output.png     14778  OK
+ESS/09_performance_graphs.png                  1920x1080     98.4      993          CDMA/09_performance_graphs.png    244037  OK
+ESS/10_inter_bss_terminal.png                  1920x1080     34.5      692     GSM/06b_failure_slot_exhaustion.png     83496  OK
+ESS/11_inter_bss_nam.png                       1920x1080     36.1     1260      ESS/04_nam_active_transmission.png     17156  OK
+GSM/01_topology.png                            1920x1080     98.2     1544                     ESS/01_topology.png    136454  OK
+GSM/02_terminal_execution.png                  1920x1080     31.2      727     GSM/06b_failure_slot_exhaustion.png     27911  OK
+GSM/03_nam_initial.png                         1920x1080     29.3      768      GSM/06_failure_out_of_coverage.png     21559  OK
+GSM/04_nam_active_transmission.png             1920x1080     32.1      892                GSM/05b_high_traffic.png     18113  OK
+GSM/05_increased_users.png                     1920x1080     32.8      969      GSM/04_nam_active_transmission.png     19160  OK
+GSM/05b_high_traffic.png                       1920x1080     32.6      867      GSM/04_nam_active_transmission.png     18113  OK
+GSM/06_failure_out_of_coverage.png             1920x1080     29.4      780                  GSM/03_nam_initial.png     21559  OK
+GSM/06b_failure_slot_exhaustion.png            1920x1080     29.8      736           GSM/02_terminal_execution.png     27911  OK
+GSM/07_trace_file.png                          1920x1080     42.1      678     GSM/06b_failure_slot_exhaustion.png    142677  OK
+GSM/08_performance_output.png                  1920x1080     33.8      751           ESS/08_performance_output.png     14778  OK
+GSM/09_performance_graphs.png                  1920x1080     96.4     1115           ESS/09_performance_graphs.png    515421  OK
+GSM/10_timeslot_allocation_terminal.png        1920x1080     31.7      734     GSM/06b_failure_slot_exhaustion.png     67478  OK
+GSM/11_timeslot_allocation_figure.png          1920x1080     76.0     1577          COMPARISON/04_traffic_load.png    632050  OK
+
+43 screenshots checked, 0 flagged (near-duplicate threshold: < 2073 differing pixels)

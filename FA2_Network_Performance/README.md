@@ -104,7 +104,7 @@ On a desktop with a real display, `nam` works as is. The Tk fix in `run_nam.sh` 
 
 **ESS**
 - The 802.11 DCF carries the normal, users and traffic loads with about 100 % PDR.
-- The stress load is 6 × 409.6 kb/s = 2.46 Mb/s offered against 2 Mb/s 802.11, so the interface queues overflow, losing 29 %.
+- Under stress each BSS carries four 409.6 kb/s streams (three uplinks plus one AP downlink, about 1.64 Mb/s). That is more than 2 Mb/s DCF with RTS/CTS/ACK overhead can deliver, so the interface queues overflow, losing 29 %.
 - When the DS link is down, BSS1 is cut off for 4 s (−15.7 % PDR).
 - `ESS/results/ess_normal_interbss_path.txt` follows one inter-BSS packet, uid 250: STA → AP1 → DS-switch → AP2 → STA in 9.656 ms.
 
@@ -116,4 +116,7 @@ There are 43 genuine captures in `Screenshots/`, covering all 9 mandatory views 
 Each capture is an `import -window root` grab of real NAM, xterm or ImageMagick windows on Xvfb (1920 × 1080). See `Screenshots/INDEX.md`.
 `Screenshots/VERIFY.txt` records the automatic check: correct size, not blank, and no exact or near duplicates (full-resolution pixel comparison).
 
-Archives are in the repository root: `FA2_Network_Performance.zip` (the complete project) and `FA2_Screenshots.zip` (screenshots only).
+Archives are in the repository root:
+- `FA2_Complete_Project.zip`: this whole project.
+- `FA2_Screenshots.zip`: the 43 screenshots, renamed by mission with an INDEX.md.
+- `FA2_Report_Ready_Pack.zip`: the evidence pack for writing the report, also unpacked in `FA2_Report_Ready_Pack/`.

@@ -1,0 +1,81 @@
+Lines copied verbatim from the NS-2.35 trace files of the complete project (FA2_Network_Performance/). The full traces are in FA2_Complete_Project.zip.
+
+==== First 25 lines of CDMA/traces/cdma_normal.tr (wired trace format: event time from to type size flags fid src dst seq uid)
+$ head -n 25 CDMA/traces/cdma_normal.tr
+v 0.5 eval {set sim_annotation {CDMA-inspired: 3 MSs share one carrier with orthogonal Walsh codes (SF=16)}}
++ 1 2 0 cbr 512 ------- 1 2.0 1.0 0 0
+- 1 2 0 cbr 512 ------- 1 2.0 1.0 0 0
+v 1 eval {set sim_annotation {All 3 MSs transmit simultaneously (code division)}}
++ 1.003 3 0 cbr 512 ------- 2 3.0 1.1 0 1
+- 1.003 3 0 cbr 512 ------- 2 3.0 1.1 0 1
++ 1.006 4 0 cbr 512 ------- 3 4.0 1.2 0 2
+- 1.006 4 0 cbr 512 ------- 3 4.0 1.2 0 2
+r 1.037067 2 0 cbr 512 ------- 1 2.0 1.0 0 0
++ 1.037067 0 1 cbr 512 ------- 1 2.0 1.0 0 0
+- 1.037067 0 1 cbr 512 ------- 1 2.0 1.0 0 0
+r 1.040067 3 0 cbr 512 ------- 2 3.0 1.1 0 1
++ 1.040067 0 1 cbr 512 ------- 2 3.0 1.1 0 1
+- 1.040067 0 1 cbr 512 ------- 2 3.0 1.1 0 1
+r 1.043067 4 0 cbr 512 ------- 3 4.0 1.2 0 2
++ 1.043067 0 1 cbr 512 ------- 3 4.0 1.2 0 2
+- 1.043067 0 1 cbr 512 ------- 3 4.0 1.2 0 2
+r 1.048133 0 1 cbr 512 ------- 1 2.0 1.0 0 0
++ 1.05 2 0 cbr 512 ------- 1 2.0 1.0 1 3
+- 1.05 2 0 cbr 512 ------- 1 2.0 1.0 1 3
+r 1.051133 0 1 cbr 512 ------- 2 3.0 1.1 0 1
++ 1.053 3 0 cbr 512 ------- 2 3.0 1.1 1 4
+- 1.053 3 0 cbr 512 ------- 2 3.0 1.1 1 4
+r 1.054133 0 1 cbr 512 ------- 3 4.0 1.2 0 2
++ 1.056 4 0 cbr 512 ------- 3 4.0 1.2 1 5
+
+==== Complete life of packet uid 0 (MS1 -> AIR -> BS) in cdma_normal.tr
+$ awk '$5=="cbr" && $NF==0' CDMA/traces/cdma_normal.tr
++ 1 2 0 cbr 512 ------- 1 2.0 1.0 0 0
+- 1 2 0 cbr 512 ------- 1 2.0 1.0 0 0
+r 1.037067 2 0 cbr 512 ------- 1 2.0 1.0 0 0
++ 1.037067 0 1 cbr 512 ------- 1 2.0 1.0 0 0
+- 1.037067 0 1 cbr 512 ------- 1 2.0 1.0 0 0
+r 1.048133 0 1 cbr 512 ------- 1 2.0 1.0 0 0
+
+==== First 12 MAI error-model drops (d) in cdma_users.tr (6 users)
+$ grep -m 12 '^d' CDMA/traces/cdma_users.tr
+d 1.115 7 0 cbr 512 ------- 6 7.0 1.5 2 17
+d 1.162 6 0 cbr 512 ------- 5 6.0 1.4 3 22
+d 1.265 7 0 cbr 512 ------- 6 7.0 1.5 5 35
+d 1.3 2 0 cbr 512 ------- 1 2.0 1.0 6 36
+d 1.35 2 0 cbr 512 ------- 1 2.0 1.0 7 42
+d 1.406 4 0 cbr 512 ------- 3 4.0 1.2 8 50
+d 1.453 3 0 cbr 512 ------- 2 3.0 1.1 9 55
+d 1.506 4 0 cbr 512 ------- 3 4.0 1.2 10 62
+d 1.803 3 0 cbr 512 ------- 2 3.0 1.1 16 97
+d 1.812 6 0 cbr 512 ------- 5 6.0 1.4 16 100
+d 1.965 7 0 cbr 512 ------- 6 7.0 1.5 19 119
+d 2.009 5 0 cbr 512 ------- 4 5.0 1.3 20 123
+
+==== First 12 code-collision drops (d) after t = 8 s in cdma_failure.tr
+$ awk '$1=="d" && $2>=8.0' CDMA/traces/cdma_failure.tr | head -n 12
+d 8.006 4 0 cbr 512 ------- 3 4.0 1.2 140 422
+d 8.05 2 0 cbr 512 ------- 1 2.0 1.0 141 423
+d 8.056 4 0 cbr 512 ------- 3 4.0 1.2 141 425
+d 8.1 2 0 cbr 512 ------- 1 2.0 1.0 142 426
+d 8.106 4 0 cbr 512 ------- 3 4.0 1.2 142 428
+d 8.15 2 0 cbr 512 ------- 1 2.0 1.0 143 429
+d 8.156 4 0 cbr 512 ------- 3 4.0 1.2 143 431
+d 8.2 2 0 cbr 512 ------- 1 2.0 1.0 144 432
+d 8.206 4 0 cbr 512 ------- 3 4.0 1.2 144 434
+d 8.25 2 0 cbr 512 ------- 1 2.0 1.0 145 435
+d 8.256 4 0 cbr 512 ------- 3 4.0 1.2 145 437
+d 8.3 2 0 cbr 512 ------- 1 2.0 1.0 146 438
+
+==== First 10 queue-overflow drops (d) in cdma_traffic.tr (CBR 0.01 s)
+$ grep -m 10 '^d' CDMA/traces/cdma_traffic.tr
+d 2.19 2 0 cbr 512 ------- 1 2.0 1.0 119 357
+d 2.193 3 0 cbr 512 ------- 2 3.0 1.1 119 358
+d 2.196 4 0 cbr 512 ------- 3 4.0 1.2 119 359
+d 2.21 2 0 cbr 512 ------- 1 2.0 1.0 121 363
+d 2.213 3 0 cbr 512 ------- 2 3.0 1.1 121 364
+d 2.216 4 0 cbr 512 ------- 3 4.0 1.2 121 365
+d 2.24 2 0 cbr 512 ------- 1 2.0 1.0 124 372
+d 2.243 3 0 cbr 512 ------- 2 3.0 1.1 124 373
+d 2.246 4 0 cbr 512 ------- 3 4.0 1.2 124 374
+d 2.26 2 0 cbr 512 ------- 1 2.0 1.0 126 378

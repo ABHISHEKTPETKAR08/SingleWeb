@@ -1,0 +1,33 @@
+============================================================
+ CDMA-INSPIRED NS-2 MODEL  |  scenario = stress
+============================================================
+ Walsh-Hadamard matrix (SF=16); W0 reserved as pilot
+   W0  ++++++++++++++++
+   W1  +-+-+-+-+-+-+-+-
+   W2  ++--++--++--++--
+   W3  +--++--++--++--+
+   W4  ++++----++++----
+   W5  +-+--+-++-+--+-+
+   W6  ++----++++----++
+   W7  +--+-++-+--+-++-
+   W8  ++++++++--------
+   W9  +-+-+-+--+-+-+-+
+   W10  ++--++----++--++
+   W11  +--++--+-++--++-
+   W12  ++++--------++++
+   W13  +-+--+-+-+-++-+-
+   W14  ++----++--++++--
+   W15  +--+-++--++-+--+
+ Code assignment and orthogonality check  <Wi,Wj> (SF on diagonal, 0 elsewhere):
+          MS1  MS2  MS3  MS4  MS5  MS6
+   MS1    16    0    0    0    0    0    -> code W1
+   MS2     0   16    0    0    0    0    -> code W2
+   MS3     0    0   16    0    0    0    -> code W3
+   MS4     0    0    0   16    0    0    -> code W4
+   MS5     0    0    0    0   16    0    -> code W5
+   MS6     0    0    0    0    0   16    -> code W6
+ Chip rate 3.84 Mcps, code-channel rate 240.0 kb/s (TTI latency 20ms), composite 3.84 Mb/s
+ Active users N=6 : SINR=7.98 (9.02 dB)  BER=3.249e-05  PER(512B)=0.1246
+ Offered load per user = 409.60 kb/s (CBR 512 B every 0.010 s)
+Running CDMA-inspired simulation (6 users, interval 0.01 s, 20.0 s) ...
+Simulation finished: traces/cdma_stress.tr  traces/cdma_stress.nam

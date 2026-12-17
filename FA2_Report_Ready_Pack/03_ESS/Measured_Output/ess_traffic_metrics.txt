@@ -1,0 +1,18 @@
+==================== ess_traffic ====================
+Packets sent              : 5100
+Packets received          : 5100
+Packets lost              : 0
+Duplicate receptions      : 0 (ignored)
+Packet delivery ratio     : 100.00 %
+Packet loss ratio         : 0.00 %
+Received payload bytes    : 2611200
+Measurement duration      : 17.0056 s (first tx 1.0000 -> last rx 18.0056)
+Throughput                : 1228.40 kbps
+Average end-to-end delay  : 8.617 ms
+Per-flow (src->dst : sent recv PDR% delay_ms)
+   n7->n0      B2-STA1 -> SERVER                           :   1700   1700  100.00     9.481
+   n4->n0      B1-STA1 -> SERVER                           :   1700   1700  100.00     6.391
+   n5->n8      B1-STA2 -> B2-STA2                          :   1700   1700  100.00     9.980
+Drop events (cbr) by layer/reason or link:
+   none
+CSV,ess_traffic,5100,5100,0,100.00,0.00,1228.40,8.617,17.0056,0

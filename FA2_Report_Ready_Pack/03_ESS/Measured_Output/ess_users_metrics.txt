@@ -1,0 +1,21 @@
+==================== ess_users ====================
+Packets sent              : 2040
+Packets received          : 2039
+Packets lost              : 1
+Duplicate receptions      : 0 (ignored)
+Packet delivery ratio     : 99.95 %
+Packet loss ratio         : 0.05 %
+Received payload bytes    : 1043968
+Measurement duration      : 16.9728 s (first tx 1.0000 -> last rx 17.9728)
+Throughput                : 492.07 kbps
+Average end-to-end delay  : 8.998 ms
+Per-flow (src->dst : sent recv PDR% delay_ms)
+   n11->n0      B2-STA4 -> SERVER                           :    340    340  100.00     8.862
+   n10->n7      B2-STA3 -> B1-STA4                          :    340    339   99.71    10.260
+   n4->n0      B1-STA1 -> SERVER                           :    340    340  100.00     6.393
+   n5->n9      B1-STA2 -> B2-STA2                          :    340    340  100.00    14.892
+   n8->n0      B2-STA1 -> SERVER                           :    340    340  100.00     6.382
+   n6->n0      B1-STA3 -> SERVER                           :    340    340  100.00     7.201
+Drop events (cbr) by layer/reason or link:
+   IFQ/ARP        : 1
+CSV,ess_users,2040,2039,1,99.95,0.05,492.07,8.998,16.9728,0

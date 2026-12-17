@@ -1,0 +1,16 @@
+OK    CDMA/traces/cdma_failure.nam
+OK    CDMA/traces/cdma_normal.nam
+OK    CDMA/traces/cdma_stress.nam
+OK    CDMA/traces/cdma_traffic.nam
+OK    CDMA/traces/cdma_users.nam
+OK    GSM/traces/gsm_failure.nam
+OK    GSM/traces/gsm_normal.nam
+OK    GSM/traces/gsm_stress.nam
+OK    GSM/traces/gsm_traffic.nam
+OK    GSM/traces/gsm_users.nam
+OK    ESS/traces/ess_failure.nam
+OK    ESS/traces/ess_normal.nam
+OK    ESS/traces/ess_stress.nam
+OK    ESS/traces/ess_traffic.nam
+OK    ESS/traces/ess_users.nam
+NAM opened 15/15 trace files

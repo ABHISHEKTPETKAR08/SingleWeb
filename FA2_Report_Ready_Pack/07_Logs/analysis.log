@@ -1,0 +1,33 @@
+Mission Scenario  Tx Int(s)   Sent   Recv   Lost    PDR%   Loss%  Thr(kbps)  Delay(ms)
+--------------------------------------------------------------------------------------
+CDMA   normal     3   0.05   1020   1020      0  100.00    0.00     245.70     48.133
+CDMA   users      6   0.05   2040   1811    229   88.77   11.23     436.01     48.133
+CDMA   traffic    3   0.01   5100   3135   1965   61.47   38.53     718.51    832.158
+CDMA   stress     6   0.01  10198   6268   3930   61.46   38.54    1436.31    818.840
+CDMA   failure    3   0.05   1020    739    281   72.45   27.55     178.01     48.133
+GSM    normal     3   0.05   1020   1020      0  100.00    0.00     246.11     16.246
+GSM    users      6   0.05   2040   2033      7   99.66    0.34     490.11     22.876
+GSM    traffic    3   0.01   5100   4384    716   85.96   14.04    1020.98    539.354
+GSM    stress     6   0.01  10198   5564   4634   54.56   45.44    1269.63    908.887
+GSM    failure    3   0.05   1020    891    129   87.35   12.65     214.98     16.360
+ESS    normal     3   0.05   1020   1020      0  100.00    0.00     246.25      7.562
+ESS    users      6   0.05   2040   2039      1   99.95    0.05     492.07      8.998
+ESS    traffic    3   0.01   5100   5100      0  100.00    0.00    1228.40      8.617
+ESS    stress     6   0.01  10198   7233   2965   70.93   29.07    1656.68    758.645
+ESS    failure    3   0.05   1020    860    160   84.31   15.69     207.63      7.466
+
+cdma_normal      AWK sent/recv=1020/1020 thr=245.70 dly=48.133 | PY sent/recv=1020/1020 thr=245.70 dly=48.133 -> MATCH
+cdma_users       AWK sent/recv=2040/1811 thr=436.01 dly=48.133 | PY sent/recv=2040/1811 thr=436.01 dly=48.133 -> MATCH
+cdma_traffic     AWK sent/recv=5100/3135 thr=718.51 dly=832.158 | PY sent/recv=5100/3135 thr=718.51 dly=832.158 -> MATCH
+cdma_stress      AWK sent/recv=10198/6268 thr=1436.31 dly=818.840 | PY sent/recv=10198/6268 thr=1436.31 dly=818.840 -> MATCH
+cdma_failure     AWK sent/recv=1020/739 thr=178.01 dly=48.133 | PY sent/recv=1020/739 thr=178.01 dly=48.133 -> MATCH
+gsm_normal       AWK sent/recv=1020/1020 thr=246.11 dly=16.246 | PY sent/recv=1020/1020 thr=246.11 dly=16.246 -> MATCH
+gsm_users        AWK sent/recv=2040/2033 thr=490.11 dly=22.876 | PY sent/recv=2040/2033 thr=490.11 dly=22.876 -> MATCH
+gsm_traffic      AWK sent/recv=5100/4384 thr=1020.98 dly=539.354 | PY sent/recv=5100/4384 thr=1020.98 dly=539.354 -> MATCH
+gsm_stress       AWK sent/recv=10198/5564 thr=1269.63 dly=908.887 | PY sent/recv=10198/5564 thr=1269.63 dly=908.887 -> MATCH
+gsm_failure      AWK sent/recv=1020/891 thr=214.98 dly=16.360 | PY sent/recv=1020/891 thr=214.98 dly=16.360 -> MATCH
+ess_normal       AWK sent/recv=1020/1020 thr=246.25 dly=7.562 | PY sent/recv=1020/1020 thr=246.25 dly=7.562 -> MATCH
+ess_users        AWK sent/recv=2040/2039 thr=492.07 dly=8.998 | PY sent/recv=2040/2039 thr=492.07 dly=8.998 -> MATCH
+ess_traffic      AWK sent/recv=5100/5100 thr=1228.40 dly=8.617 | PY sent/recv=5100/5100 thr=1228.40 dly=8.617 -> MATCH
+ess_stress       AWK sent/recv=10198/7233 thr=1656.68 dly=758.645 | PY sent/recv=10198/7233 thr=1656.68 dly=758.645 -> MATCH
+ess_failure      AWK sent/recv=1020/860 thr=207.63 dly=7.466 | PY sent/recv=1020/860 thr=207.63 dly=7.466 -> MATCH

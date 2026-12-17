@@ -1,0 +1,23 @@
+==================== ess_stress ====================
+Packets sent              : 10198
+Packets received          : 7233
+Packets lost              : 2965
+Duplicate receptions      : 0 (ignored)
+Packet delivery ratio     : 70.93 %
+Packet loss ratio         : 29.07 %
+Received payload bytes    : 3703296
+Measurement duration      : 17.8830 s (first tx 1.0000 -> last rx 18.8830)
+Throughput                : 1656.68 kbps
+Average end-to-end delay  : 758.645 ms
+Per-flow (src->dst : sent recv PDR% delay_ms)
+   n11->n0      B2-STA4 -> SERVER                           :   1699   1320   77.69   576.134
+   n10->n7      B2-STA3 -> B1-STA4                          :   1699   1182   69.57   841.894
+   n4->n0      B1-STA1 -> SERVER                           :   1700   1166   68.59   663.925
+   n5->n9      B1-STA2 -> B2-STA2                          :   1700   1157   68.06  1163.457
+   n8->n0      B2-STA1 -> SERVER                           :   1700   1196   70.35   681.241
+   n6->n0      B1-STA3 -> SERVER                           :   1700   1212   71.29   657.296
+Drop events (cbr) by layer/reason or link:
+   IFQ/---        : 2957
+   RTR/CBK        : 4
+   IFQ/ARP        : 4
+CSV,ess_stress,10198,7233,2965,70.93,29.07,1656.68,758.645,17.8830,0
